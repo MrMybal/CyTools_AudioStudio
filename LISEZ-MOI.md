@@ -163,3 +163,16 @@ Guide développeur, commandes CLI/MCP et tests : `app/README.md`.
 ## Documentation locale
 
 Dans l’application, ouvrir **Options → Ouvrir le manuel local (F1)** ou appuyer sur **F1**. Le lecteur hors ligne complet est livré dans `app/Documentation/Documentation.html`. [Régénérer le manuel](app/.CyDocBuild/README.md).
+
+## Modèles partagés avec CyModelHub
+
+Installez [CyModelHub](https://github.com/MrMybal/CyModelHub) séparément pour partager
+les modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles
+persistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son
+emplacement actuel. Ouvrez **Options → Modèles partagés** pour consulter la dernière
+synchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants
+restent utilisables si le Hub est indisponible.
+
+Dans la CLI ou via MCP, utilisez `model_hub_sync_status` pour consulter le résultat,
+`model_hub_sync` pour actualiser et `model_hub_check` pour vérifier la disponibilité
+et l’intégrité d’un modèle.

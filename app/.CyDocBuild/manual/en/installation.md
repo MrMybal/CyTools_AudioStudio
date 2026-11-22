@@ -5,7 +5,7 @@ description: Prepare the runtime, engines and optional models.
 section: Guide
 order: 5
 parent: overview
-revision: 76861c5a977aa8bc
+revision: 0c2fda8725a2a3ee
 ---
 
 ## Start the application {#start}
@@ -21,3 +21,14 @@ Read the licence and source shown for each component before downloading. When ac
 ## Storage {#storage}
 
 Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models.
+
+## Shared models with CyModelHub {#shared-models}
+
+Install [CyModelHub](https://github.com/MrMybal/CyModelHub) separately to share
+models on this computer. At startup the application registers the persistent models
+it detects. A compatible, verified model can be used at its existing location.
+Open **Options → Shared models** to see the last synchronization, review errors
+or refresh the catalogue. Existing models remain usable when the Hub is unavailable.
+
+Through CLI/MCP, use `model_hub_sync_status` to read the report, `model_hub_sync`
+to refresh and `model_hub_check` to check a model's availability and integrity.

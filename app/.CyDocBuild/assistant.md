@@ -5577,3 +5577,7 @@ validation, protected isolation, persisted profile migration, native URL-only CL
 exports and task cleanup. AIChat's existing chat tests and a Free HTTP chat turn were
 also exercised locally with fixture providers, without external inference.
 Windows x64 is verified here; other native platforms require their own validation.
+
+## Shared model catalogue
+
+Call `model_hub_sync_status` for startup registration results, `model_hub_sync` to refresh and `model_hub_check` to check compatibility. When reusing a model, consume its returned local path. Use `cy_describe_operation` for effective schemas and permissions.

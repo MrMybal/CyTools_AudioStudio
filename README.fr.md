@@ -96,7 +96,7 @@ Utilisez Python **3.11** pour l’environnement de base depuis les sources. Git 
 git clone https://github.com/MrMybal/CyTools_AudioStudio.git
 cd CyTools_AudioStudio
 py -3.11 -m venv runtime\python
-runtime\python\Scripts\python.exe -m pip install "cytools-core @ https://github.com/MrMybal/CyToolsCore/releases/download/v0.12.0/cytools_core-0.12.0-py3-none-win_amd64.whl"
+runtime\python\Scripts\python.exe -m pip install "app/packages/cytools_core-0.14.1-py3-none-win_amd64.whl"
 runtime\python\Scripts\python.exe -m pip install --find-links app/packages -r app\requirements.txt
 runtime\python\Scripts\python.exe app\scripts\build_plugin_host.py
 powershell -File app\build_launcher.ps1
@@ -187,7 +187,7 @@ Installez le paquet Windows complet pour remplacer le runtime natif ; les mises 
 de l’application seule refusent l’ancien ABI. Pour une mise à niveau locale des sources :
 
 ```powershell
-runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.12.0-py3-none-win_amd64.whl
+runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.14.1-py3-none-win_amd64.whl
 ```
 
 Exportez les résultats voulus avant `cy_finish_task`. Le nettoyage préserve les entrées

@@ -5,7 +5,7 @@ description: Préparez le programme, les moteurs et les modèles facultatifs.
 section: Guide
 order: 5
 parent: overview
-sourceRevision: 76861c5a977aa8bc
+sourceRevision: 0c2fda8725a2a3ee
 ---
 
 ## Démarrer l’application {#start}
@@ -21,3 +21,16 @@ Lisez la licence et la source affichées pour chaque composant avant télécharg
 ## Stockage {#storage}
 
 Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants.
+
+## Modèles partagés avec CyModelHub {#shared-models}
+
+Installez [CyModelHub](https://github.com/MrMybal/CyModelHub) séparément pour partager
+les modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles
+persistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son
+emplacement actuel. Ouvrez **Options → Modèles partagés** pour consulter la dernière
+synchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants
+restent utilisables si le Hub est indisponible.
+
+Dans la CLI ou via MCP, utilisez `model_hub_sync_status` pour consulter le résultat,
+`model_hub_sync` pour actualiser et `model_hub_check` pour vérifier la disponibilité
+et l’intégrité d’un modèle.
