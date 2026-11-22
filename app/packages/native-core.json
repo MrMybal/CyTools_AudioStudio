@@ -1,9 +1,10 @@
 {
-  "version": "0.12.0",
+  "version": "0.14.1",
   "cymcp": "0.7.1",
   "cymcpRevision": "34d4bcae126bc83d1a2925b5047dac36e3d09d92",
-  "wheel": "cytools_core-0.12.0-py3-none-win_amd64.whl",
-  "sha256": "df0ad074af55e4d28566d9ab3fb2212ca55e864f6d7c1718e23e9e130dde2bb9",
+  "wheel": "cytools_core-0.14.1-py3-none-win_amd64.whl",
+  "sha256": "d082a026545591dcd5b8991d775e74a3e285679b8f3f52e671299497db8ec5a6",
   "source": "https://github.com/MrMybal/CyToolsCore",
-  "platform": "win_amd64"
+  "platform": "win_amd64",
+  "modelHubClientRevision": "3c69e5fd0b87d1e4640a6147d0120ff8c0d6a32e"
 }

@@ -75,8 +75,25 @@ def by_backend(backend_id):
     return [m for m in catalog().values() if m['backend'] == backend_id]
 
 
-def directory(model):
+def private_directory(model):
     return ROOT / model['directory']
+
+
+def hub_package(model):
+    from cytools_core.model_assets import package
+    source = model.get('source', {})
+    return package(model['name'], model['files'], repository=source.get('repository', ''),
+                   revision=source.get('revision', ''))
+
+
+def directory(model):
+    from shared_models import assets
+    from cytools_core.model_assets import present
+    local = private_directory(model)
+    contract = hub_package(model)
+    if present(local, contract['files']):
+        return local
+    return assets.shared_root(contract) or local
 
 
 def state_path(model_id):
@@ -246,12 +263,14 @@ def install(model_id, *, accept_license=False, repair=False, cancellation=None, 
     from cytools_core import CyToolError
     from cytools_core.downloads import DownloadManager
     model = get(model_id)
+    if directory(model) != private_directory(model):
+        return {'modelId': model_id, 'state': 'Installed', 'downloaded': 0}
     license_info = model.get('license', {})
     if license_info.get('requiresAcceptance') and not accept_license and missing_files(model):
         write_state(model_id, state='LicenseAcceptanceRequired', message='Accept the licence on the official page and tick the acceptance box')
         raise CyToolError('LicenseAcceptanceRequired', f'The licence of {model["name"]} must be accepted personally before download',
                           recoverable=True, details={'modelId': model_id, 'licenseUrl': license_info.get('url', ''), 'license': license_info.get('name', '')})
-    root = directory(model)
+    root = private_directory(model)
     root.mkdir(parents=True, exist_ok=True)
     problems = missing_files(model, hash_check=repair)
     if not problems and not repair:
@@ -336,7 +355,7 @@ def verify(model_id, hash_check=True):
 def remove(model_id):
     from cytools_core import CyToolError
     model = get(model_id)
-    root = directory(model).resolve()
+    root = private_directory(model).resolve()
     if not root.is_relative_to(MODELS.resolve()):
         raise CyToolError('AccessDenied', 'Refusing to delete outside data/models')
     freed = 0

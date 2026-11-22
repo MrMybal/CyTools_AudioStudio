@@ -119,7 +119,7 @@ The isolated native plugin worker additionally needs CMake and a C++20 compiler;
 
 | Library · source | License · terms | Use / scope |
 | --- | --- | --- |
-| [CyToolsCore 0.12.0](https://github.com/MrMybal/CyToolsCore) | [MIT](LICENCES/CyToolsCore-MIT.txt) | SDK/runtime: jobs, sessions, resources, CLI and MCP. |
+| [CyToolsCore 0.14.1](https://github.com/MrMybal/CyToolsCore) | [MIT](LICENCES/CyToolsCore-MIT.txt) | SDK/runtime: jobs, sessions, resources, CLI and MCP. |
 | [CyMCPSDK 0.7.1](https://github.com/MrMybal/CyMCPSDK) | [MIT](LICENCES/CyMCPSDK-MIT.txt) | Native CLI, JSONL, HTTP and MCP. |
 | [CyUI 1.2.0](https://github.com/MrMybal/CyUI) | [MIT](LICENCES/CyUI-MIT.txt) | Selected bundled Python UI modules. |
 | [CyDoc 0.1.0](https://github.com/MrMybal/CyDoc) | [MIT](LICENCES/CyDoc-MIT.txt) | Bundled offline reader; Node/npm are authoring/build tools only. |
@@ -194,7 +194,14 @@ Export wanted task files before `cy_finish_task`. Task cleanup preserves origina
 installed models, conversations and persistent project documents. Windows x64 is the
 validated platform for this update; Linux/macOS native builds require target validation.
 
-Windows source dependency: `cytools-core==0.12.0`; install using `--find-links app/packages`.
+Windows source dependency: `cytools-core==0.14.1`; install using `--find-links app/packages`.
 
 
 The portable package resolves its private Python interpreter directly for operations; no system Python in PATH is required.
+
+## Shared models with CyModelHub
+
+CyToolsCore 0.14.1 registers the application's detected local models with CyModelHub
+in the background at startup. The application can read verified compatible weights at
+their shared paths. Use Options to inspect or refresh the catalogue, or use
+`model_hub_sync_status` and `model_hub_sync` through CLI/MCP. Install CyModelHub separately.

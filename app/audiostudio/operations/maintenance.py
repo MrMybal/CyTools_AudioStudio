@@ -32,6 +32,8 @@ def register(runtime, services):
         context.progress(0, currentStep='Checking files')
         result = model_catalog.install(model_id, accept_license=bool(parameters.get('accept_license')), repair=bool(parameters.get('repair')),
                                        cancellation=context.cancellation, progress=progress, log=lambda m: context.log(m))
+        from cytools_core.model_assets import refresh
+        refresh(context)
         context.progress(100, currentStep='Installed')
         return result
 

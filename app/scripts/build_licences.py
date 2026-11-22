@@ -24,9 +24,9 @@ APP = Path(__file__).resolve().parents[1]
 ROOT = APP.parent
 LICENCES = ROOT / 'LICENCES'
 SDK_REPOSITORY = 'https://github.com/MrMybal/CyToolsCore'
-SDK_VERSION = '0.12.0'
-SDK_REVISION = 'v0.12.0'
-SDK_REQUIREMENT = 'cytools-core==0.12.0'
+SDK_VERSION = '0.14.1'
+SDK_REVISION = '0.14.1 (locally built wheel)'
+SDK_REQUIREMENT = 'cytools-core==0.14.1'
 UNREAL_SDK_REPOSITORY = 'https://github.com/MrMybal/CyUEMCPSDK'
 PRODUCT_REPOSITORY = 'https://github.com/MrMybal/CyTools_AudioStudio'
 COPYRIGHT = 'Copyright (c) 2026 Cyberalien'
@@ -109,6 +109,11 @@ def sources_text(version):
           Repository     https://github.com/MrMybal/CyMCPSDK
           Revision       34d4bcae126bc83d1a2925b5047dac36e3d09d92
           Dependencies   nlohmann-json-MIT.txt, cpp-httplib-MIT.txt, PicoSHA2-MIT.txt
+
+        CyModelHub client (shared models)
+          Licence        MIT; full text in LICENCES/CyModelHub-Client-MIT.txt
+          Repository     https://github.com/MrMybal/CyModelHub
+          Service        Separate installation with its own GPL-3.0-only licence
 
         A link or the word MIT never replaces a licence text: keep this folder with every copy of the product.
         ''')

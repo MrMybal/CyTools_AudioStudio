@@ -119,7 +119,7 @@ Le worker natif de plugins nécessite aussi CMake et un compilateur C++20 ; NASM
 
 | Bibliothèque · sources | Licence · texte | Utilisation / périmètre |
 | --- | --- | --- |
-| [CyToolsCore 0.12.0](https://github.com/MrMybal/CyToolsCore) | [MIT](LICENCES/CyToolsCore-MIT.txt) | SDK/runtime : jobs, sessions, ressources, CLI et MCP. |
+| [CyToolsCore 0.14.1](https://github.com/MrMybal/CyToolsCore) | [MIT](LICENCES/CyToolsCore-MIT.txt) | SDK/runtime : jobs, sessions, ressources, CLI et MCP. |
 | [CyMCPSDK 0.7.1](https://github.com/MrMybal/CyMCPSDK) | [MIT](LICENCES/CyMCPSDK-MIT.txt) | CLI, JSONL, HTTP et MCP natifs. |
 | [CyUI 1.2.0](https://github.com/MrMybal/CyUI) | [MIT](LICENCES/CyUI-MIT.txt) | Modules Python d’interface sélectionnés et inclus. |
 | [CyDoc 0.1.0](https://github.com/MrMybal/CyDoc) | [MIT](LICENCES/CyDoc-MIT.txt) | Lecteur local inclus ; Node/npm servent uniquement à la rédaction/génération. |
@@ -197,3 +197,10 @@ Cette mise à jour est validée sur Windows x64 ; les builds natifs Linux/macOS 
 
 
 Le paquet portable utilise directement son interpréteur Python privé pour les opérations ; aucun Python système dans le PATH n’est requis.
+
+## Modèles partagés avec CyModelHub
+
+Avec CyToolsCore 0.14.1, l’application enregistre ses modèles locaux dans le catalogue
+CyModelHub en arrière-plan à l’ouverture. Elle réutilise les chemins partagés des modèles
+compatibles qu’elle peut vérifier. L’onglet Options affiche le statut et permet de relancer
+la synchronisation. Le service CyModelHub s’installe séparément.

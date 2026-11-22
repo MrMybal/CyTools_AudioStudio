@@ -16490,5 +16490,41 @@
   "Le manuel s’ouvre localement dans le navigateur et fonctionne hors ligne.": {
     "en": "The manual opens locally in your browser and works offline.",
     "fr": "Le manuel s’ouvre localement dans le navigateur et fonctionne hors ligne."
+  },
+  "Shared models": {
+    "en": "Shared models",
+    "fr": "Modèles partagés"
+  },
+  "Refresh shared model catalogue": {
+    "en": "Refresh shared model catalogue",
+    "fr": "Actualiser le catalogue des modèles partagés"
+  },
+  "Models registered": {
+    "en": "Models registered",
+    "fr": "Modèles enregistrés"
+  },
+  "Models already registered": {
+    "en": "Models already registered",
+    "fr": "Modèles déjà enregistrés"
+  },
+  "Models with errors": {
+    "en": "Models with errors",
+    "fr": "Modèles en erreur"
+  },
+  "Waiting for CyModelHub": {
+    "en": "Waiting for CyModelHub",
+    "fr": "En attente de CyModelHub"
+  },
+  "Synchronizing local models": {
+    "en": "Synchronizing local models",
+    "fr": "Synchronisation des modèles locaux"
+  },
+  "Synchronization complete": {
+    "en": "Synchronization complete",
+    "fr": "Synchronisation terminée"
+  },
+  "Synchronization failed": {
+    "en": "Synchronization failed",
+    "fr": "Échec de la synchronisation"
   }
 }
