@@ -1,9 +1,4 @@
 <table width="100%">
-
-## CyInstaller releases
-
-Windows setup and Linux packages are published in [GitHub Releases](https://github.com/MrMybal/CyTools_AudioStudio/releases/latest). Use the complete portable ZIP for a movable copy. Updates opens the CyInstaller engine belonging to this copy. GitHub mode verifies release assets over HTTPS using SHA-256. Keep a backup of data when adopting a fresh managed copy.
-
   <tr>
     <td width="300" align="left" valign="top">
       <a href="https://mrmybal.github.io/CyTools_AudioStudio/">Website</a><br>
@@ -17,20 +12,28 @@ Windows setup and Linux packages are published in [GitHub Releases](https://gith
     </td>
     <td width="300" align="right" valign="top">
       <p><sub>Application license</sub><br><a href="LICENSE"><strong>GPL-3.0-only</strong></a></p>
-      <p><sub>Application version</sub><br><a href="VERSION.md"><strong>0.1.7</strong></a><br><strong>EXPERIMENTAL</strong></p>
-      <p><a href="https://github.com/MrMybal/CyTools_AudioStudio/releases/download/v0.1.7/CyTools_AudioStudio-0.1.7-windows-x64.zip"><strong>Download</strong></a><br><sub>Windows x64 · portable</sub></p>
+      <p><sub>Application version</sub><br><a href="https://github.com/MrMybal/CyTools_AudioStudio/releases/latest"><strong>0.1.9</strong></a><br><strong>EXPERIMENTAL</strong></p>
+      <p><a href="https://github.com/MrMybal/CyTools_AudioStudio/releases/latest"><strong>Download</strong></a><br><sub>Windows x64 · Linux x64</sub></p>
     </td>
   </tr>
 </table>
 
 <h1 align="center">CyTools AudioStudio</h1>
 
+## CyInstaller releases
+
+Windows setup and Linux packages are published in [GitHub Releases](https://github.com/MrMybal/CyTools_AudioStudio/releases/latest). Use the complete portable ZIP for a movable copy. Updates opens the CyInstaller engine belonging to this copy. GitHub mode verifies release assets over HTTPS using SHA-256. Keep a backup of data when adopting a fresh managed copy.
+
+The Windows setup and Linux `.run` suggest a folder named `CyTools_AudioStudio`. For a per-user install, the default is `%LOCALAPPDATA%\Programs\CyTools_AudioStudio` on Windows and `~/.local/opt/CyTools_AudioStudio` on Linux. The installer lets you choose another available directory you can write to. The `.deb` uses paths managed by APT and stores working data in the user's XDG data directory.
+
+If a previous installation occupies the target or you want to move a managed installation, close the app and back up your settings and data outside the program folder. Use that installation's uninstaller, keep your data, then run setup in an available directory and restore the backup. Keep the `_cyinstall/` directory with a portable copy when moving it.
+
 
 A multitrack workspace for audio editing, insert effects, reusable processing chains and optional sound, music and voice models. For sound designers, voice creators and editors who want hands-on audio tools alongside local generation.
 
-> **EXPERIMENTAL · 0.1.7**
+> **EXPERIMENTAL · 0.1.9**
 >
-> Published Windows build for evaluation; some engine paths remain unvalidated. Read the [version notes and known limitations](VERSION.md).
+> Windows and Linux x64 builds are available for evaluation. Backend coverage varies by platform. Read the [version notes and known limitations](VERSION.md).
 
 [![Multitrack editor · waveform clips and a track graphic EQ.](website/assets/showcase/editor.webp)](website/assets/showcase/editor.webp)
 
@@ -77,7 +80,7 @@ Create sound effects, music or speech with a compatible installed backend. Keep 
 
 The published application build is **Windows x64**. The portable ZIP includes its private Python runtime and base UI/media dependencies. Models and optional heavy engines are separate downloads.
 
-1. [Download CyTools AudioStudio 0.1.7](https://github.com/MrMybal/CyTools_AudioStudio/releases/download/v0.1.7/CyTools_AudioStudio-0.1.7-windows-x64.zip).
+1. [Download CyTools AudioStudio 0.1.9](https://github.com/MrMybal/CyTools_AudioStudio/releases/download/v0.1.9/CyTools_AudioStudio-0.1.9-win-x64-portable.zip).
 2. Extract the complete ZIP into a writable folder. Keep `app/` and `runtime/` beside the launcher.
 3. Open **CyTools_AudioStudio.exe**. Use the installation/model workspace for the components you need; review each component licence and any provider access conditions before download.
 
