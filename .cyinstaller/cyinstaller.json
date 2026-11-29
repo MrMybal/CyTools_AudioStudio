@@ -106,7 +106,7 @@
       "package": "cytools-audiostudio",
       "maintainer": "Cyberalien",
       "section": "utils",
-      "depends": "libc6 (>= 2.39), libcurl4t64, libssl3t64, libgl1, libgl1-mesa-dri, libxcb-cursor0, libxkbcommon-x11-0, libportaudio2, libsndfile1"
+      "depends": "libc6 (>= 2.39), libcurl4t64, libssl3t64, libgl1, libgl1-mesa-dri, libxcb-cursor0, libxkbcommon-x11-0, libportaudio2, libsndfile1, libfontconfig1, libfreetype6"
     }
   },
   "signing": {

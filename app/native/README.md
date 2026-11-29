@@ -12,7 +12,7 @@ CMake and a C++20 compiler are required. JUCE is downloaded by CMake at pinned c
 `--nasm` selects NASM for native EEL2 compilation on MSVC; without it ysfx uses its portable interpreter.
 Build products go in runtime/build/plugin-host and app/native/bin/<system>-<machine>.
 Release archives require the compiled host and include it. Binaries are not tracked in Git.
-Linux additionally needs JUCE's X11/fontconfig/freetype development packages; it has not been executed here.
+The Linux build requires JUCE's X11, fontconfig and FreeType development packages. The Debian package installs the fontconfig and FreeType runtime libraries. The Linux and Windows workers both passed the native self-test for this release.
 
 ## Dependencies and licences
 
