@@ -78,7 +78,7 @@ Créez des effets sonores, de la musique ou de la parole avec un moteur compatib
 
 ## Installation
 
-La version applicative publiée est pour **Windows x64**. Le ZIP portable inclut son Python privé et les dépendances de base de l’interface et des médias. Les modèles et moteurs lourds facultatifs se téléchargent séparément.
+Les releases proposent des versions **Windows x64** et **Linux x64**. Chaque ZIP portable inclut son Python privé et les dépendances de base de l’interface et des médias. Les modèles et moteurs lourds facultatifs se téléchargent séparément.
 
 1. [Téléchargez CyTools AudioStudio 0.1.9](https://github.com/MrMybal/CyTools_AudioStudio/releases/download/v0.1.9/CyTools_AudioStudio-0.1.9-win-x64-portable.zip).
 2. Extrayez le ZIP complet dans un dossier accessible en écriture. Gardez `app/` et `runtime/` à côté du lanceur.
@@ -86,7 +86,7 @@ La version applicative publiée est pour **Windows x64**. Le ZIP portable inclut
 
 Aucun Python système n’est nécessaire pour ouvrir le portable. L’installation depuis les sources et certains moteurs facultatifs nécessitent des outils supplémentaires comme Git. Conservez le dossier complet ; l’exécutable seul ou le ZIP de mise à jour `app` ne constitue pas une installation complète.
 
-Windows x64 est testé ; Linux n’est pas validé. Le montage, le DSP natif, les VST3 et Piper utilisent le CPU. Les autres moteurs de génération ont leurs propres exigences CUDA et mémoire. Les moteurs et poids sont téléchargés séparément. ASIO et VST2 ne sont pas fournis.
+Le lanceur fourni a été vérifié sous Windows x64 et Ubuntu 24.04 avec WSL 2. Le montage, le DSP natif, les VST3 et Piper utilisent le CPU. Les autres moteurs de génération ont leurs propres exigences CUDA et mémoire. Les moteurs et poids sont téléchargés séparément. ASIO et VST2 ne sont pas fournis.
 
 ### Mises à jour et données
 
@@ -200,8 +200,6 @@ runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_
 
 Exportez les résultats voulus avant `cy_finish_task`. Le nettoyage préserve les entrées
 originales, modèles installés, conversations et documents de projet persistants.
-Cette mise à jour est validée sur Windows x64 ; les builds natifs Linux/macOS restent
-à vérifier sur leur plateforme.
 
 
 Le paquet portable utilise directement son interpréteur Python privé pour les opérations ; aucun Python système dans le PATH n’est requis.
