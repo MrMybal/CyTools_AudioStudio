@@ -1,6 +1,6 @@
 # Native communication — CyToolsCore 0.12.0
 
-CyMCPSDK 0.7.1 owns MCP, the structured CLI, JSONL, HTTP and the native communication
+CyMCPSDK 0.7.5 owns MCP, the structured CLI, JSONL, HTTP and the native communication
 SDK. The Python Tool runtime retains handlers, manifests, JSON Schema 2020-12,
 jobs, reservations, downloads and task files. Tool engines, model catalogues,
 standalone interfaces and generation settings are not replaced.
@@ -22,7 +22,7 @@ Importing the Core does not load the native library, an interface or an AI provi
 
 ## Build and distribute
 
-Use CMake 3.24+, C++20 and CyMCPSDK 0.7.1 including the checked host extensions.
+Use CMake 3.24+, C++20 and CyMCPSDK 0.7.5 including the checked host extensions.
 
 ```powershell
 python scripts/build_native.py --cymcp-source ../CyMCPSDK
@@ -157,7 +157,7 @@ services.
 ## Reproduce the dependency source snapshot
 
 `Native/dependency.json` pins CyMCPSDK commit
-`34d4bcae126bc83d1a2925b5047dac36e3d09d92`, including local access profiles.
+`35d2d4fd85982d3d0ba278594e85fa37f325b4f2`, including local access profiles.
 `scripts/build_native.py` uses the local Git objects to extract a committed source
 snapshot without altering concurrent SDK work. `--cymcp-revision` may select a
 compatible committed descendant. `cytools_native_info` reports `cymcpRevision`.

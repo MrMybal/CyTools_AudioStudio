@@ -1,4 +1,9 @@
 <table width="100%">
+
+## CyInstaller releases
+
+Windows setup and Linux packages are published in [GitHub Releases](https://github.com/MrMybal/CyTools_AudioStudio/releases/latest). Use the complete portable ZIP for a movable copy. Updates opens the CyInstaller engine belonging to this copy. GitHub mode verifies release assets over HTTPS using SHA-256. Keep a backup of data when adopting a fresh managed copy.
+
   <tr>
     <td width="300" align="left" valign="top">
       <a href="https://mrmybal.github.io/CyTools_AudioStudio/">Website</a><br>
@@ -96,7 +101,7 @@ Use Python **3.11** for the base source environment. Git is needed for cloning a
 git clone https://github.com/MrMybal/CyTools_AudioStudio.git
 cd CyTools_AudioStudio
 py -3.11 -m venv runtime\python
-runtime\python\Scripts\python.exe -m pip install "app/packages/cytools_core-0.14.1-py3-none-win_amd64.whl"
+runtime\python\Scripts\python.exe -m pip install "app/packages/cytools_core-0.14.2-py3-none-win_amd64.whl"
 runtime\python\Scripts\python.exe -m pip install --find-links app/packages -r app\requirements.txt
 runtime\python\Scripts\python.exe app\scripts\build_plugin_host.py
 powershell -File app\build_launcher.ps1
@@ -119,8 +124,8 @@ The isolated native plugin worker additionally needs CMake and a C++20 compiler;
 
 | Library · source | License · terms | Use / scope |
 | --- | --- | --- |
-| [CyToolsCore 0.14.1](https://github.com/MrMybal/CyToolsCore) | [MIT](LICENCES/CyToolsCore-MIT.txt) | SDK/runtime: jobs, sessions, resources, CLI and MCP. |
-| [CyMCPSDK 0.7.1](https://github.com/MrMybal/CyMCPSDK) | [MIT](LICENCES/CyMCPSDK-MIT.txt) | Native CLI, JSONL, HTTP and MCP. |
+| [CyToolsCore 0.14.2](https://github.com/MrMybal/CyToolsCore) | [MIT](LICENCES/CyToolsCore-MIT.txt) | SDK/runtime: jobs, sessions, resources, CLI and MCP. |
+| [CyMCPSDK 0.7.5](https://github.com/MrMybal/CyMCPSDK) | [MIT](LICENCES/CyMCPSDK-MIT.txt) | Native CLI, JSONL, HTTP and MCP. |
 | [CyUI 1.2.0](https://github.com/MrMybal/CyUI) | [MIT](LICENCES/CyUI-MIT.txt) | Selected bundled Python UI modules. |
 | [CyDoc 0.1.0](https://github.com/MrMybal/CyDoc) | [MIT](LICENCES/CyDoc-MIT.txt) | Bundled offline reader; Node/npm are authoring/build tools only. |
 | [Dear ImGui / imgui-bundle](https://github.com/pthom/imgui_bundle) | [MIT + component notices](https://github.com/pthom/imgui_bundle/blob/main/LICENSE) | Desktop renderer and its bundled native components. |
@@ -156,9 +161,9 @@ The Python application is GPL-3.0-only. The isolated native worker is a separate
 
 ## Native AI communication
 
-CyToolsCore **0.12.0** uses **CyMCPSDK 0.7.1** for native CLI, JSONL, HTTP and MCP. Discover all effective options with `ai_communication_status` (`includeOperations: true`). Export wanted task results before cleanup. This first migration requires the full Windows package; application-only updates are for installations that already have the native runtime.
+CyToolsCore **0.12.0** uses **CyMCPSDK 0.7.5** for native CLI, JSONL, HTTP and MCP. Discover all effective options with `ai_communication_status` (`includeOperations: true`). Export wanted task results before cleanup. This first migration requires the full Windows package; application-only updates are for installations that already have the native runtime.
 
-Source-build dependency: `app/packages/cytools_core-0.14.1-py3-none-win_amd64.whl`. See [developer instructions](app/README.md) for native builds.
+Source-build dependency: `app/packages/cytools_core-0.14.2-py3-none-win_amd64.whl`. See [developer instructions](app/README.md) for native builds.
 
 
 ## Local MCP access
@@ -187,21 +192,25 @@ Install the full Windows package for this native runtime update; app-only update
 the old runtime ABI. For a local source upgrade, install the bundled wheel:
 
 ```powershell
-runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.14.1-py3-none-win_amd64.whl
+runtime/python/Scripts/python.exe -m pip install --no-deps app/packages/cytools_core-0.14.2-py3-none-win_amd64.whl
 ```
 
 Export wanted task files before `cy_finish_task`. Task cleanup preserves original inputs,
 installed models, conversations and persistent project documents. Windows x64 is the
 validated platform for this update; Linux/macOS native builds require target validation.
 
-Windows source dependency: `cytools-core==0.14.1`; install using `--find-links app/packages`.
+Windows source dependency: `cytools-core==0.14.2`; install using `--find-links app/packages`.
 
 
 The portable package resolves its private Python interpreter directly for operations; no system Python in PATH is required.
 
 ## Shared models with CyModelHub
 
-CyToolsCore 0.14.1 registers the application's detected local models with CyModelHub
+CyToolsCore 0.14.2 registers the application's detected local models with CyModelHub
 in the background at startup. The application can read verified compatible weights at
 their shared paths. Use Options to inspect or refresh the catalogue, or use
 `model_hub_sync_status` and `model_hub_sync` through CLI/MCP. Install CyModelHub separately.
+
+[CyEIP local and remote engines](app/Docs/EnginePeer.md).
+
+[First steps in the offline manual](app/Documentation/Documentation.html#/en/overview/getting-started). In the application, press **F1** for local help.

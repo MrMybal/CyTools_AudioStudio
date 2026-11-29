@@ -5,8 +5,14 @@ description: Identifiez un échec d’installation ou de traitement et conservez
 section: Guide
 order: 70
 parent: overview
-sourceRevision: 098183211ad5bb4f
+previous: guide-lisez-moi
+next:
+sourceRevision: aaf2a8970ee4e918
 ---
+
+## Le rendu audio diffère de l’aperçu {#first-check}
+
+Vérifiez la sélection, les effets actifs sur la piste et les effets du master. Si la sélection contient une réverbération ou un délai, contrôlez la fin du rendu pour confirmer que la queue de l’effet est présente.
 
 ## Un modèle ou un moteur est indisponible {#installation}
 

@@ -37,37 +37,8 @@ class UpdatesPanel:
         cyui.panel_header(tr('Updates'), tr('Application releases from GitHub, upstream engine sources, and the way back to the previous version.'))
         cyui.space(4.0)
         if cyui.begin_section(tr('Application') + '###application'):
-            if cyui.begin_properties('##app-update', 220):
-                cyui.property(tr('Installed version'))
-                imgui.text(str(app_state['installed']))
-                if app_state.get('available'):
-                    cyui.property(tr('Latest release'))
-                    imgui.text(str(app_state['available']))
-                cyui.property(tr('GitHub repository (owner/name)'), tr('Releases are read from this GitHub repository (the one shipped in release.json unless you change it). A release must ship cytools-app.zip and its .sha256; it replaces app/ only, never data/.'))
-                _, self.repository = imgui.input_text('##repository', self.repository)
-                cyui.property(tr('Check for updates at start'))
-                _, self.auto_check = cyui.toggle_switch('##auto-check', self.auto_check)
-                cyui.property(tr('Download and verify automatically'))
-                _, self.auto_download = cyui.toggle_switch('##auto-download', self.auto_download)
-                cyui.end_properties()
-            if app_state.get('pending'):
-                cyui.callout(cyui.WARNING, tr('Update ') + str(app_state['pending']) + tr(' is staged and will be activated at the next start.'))
-            if cyui.icon_text_button(icon.save, tr('Save settings') + '###Save settings'):
-                try:
-                    self.settings = maintenance.save_update_settings({'tool_repository': self.repository, 'auto_check': self.auto_check, 'auto_download': self.auto_download})
-                    self.message = tr('Update settings saved')
-                except ValueError as exc:
-                    self.message = str(exc)
-            imgui.same_line(0, 12)
-            with cyui.scoped_disabled(busy):
-                if cyui.primary_button(cyui.icon_label(icon.refresh, tr('Check application')) + '###Check application'):
-                    self.task.start('tool-check')
-                imgui.same_line(0, 4)
-                if cyui.icon_text_button(icon.download, tr('Download and verify') + '###Download and verify'):
-                    self.task.start('tool-fetch')
-                imgui.same_line(0, 4)
-                if cyui.ghost_button(tr('Roll back application') + '###Roll back application'):
-                    self.task.start('tool-rollback')
+            from cyinstaller_bridge import draw
+            draw(tr, enabled=not busy)
             cyui.end_section()
         if cyui.begin_section(tr('Engine sources') + '###engine-sources'):
             cyui.text_wrapped_faint(tr('Vendored upstream sources (Fish Speech, ACE-Step) are pinned by revision in engines.json. A newer revision can be staged beside the active one, activated, and rolled back.'))

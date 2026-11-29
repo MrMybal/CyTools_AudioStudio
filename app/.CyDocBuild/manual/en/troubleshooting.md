@@ -5,8 +5,14 @@ description: Find a failed installation or operation and preserve useful results
 section: Guide
 order: 70
 parent: overview
-revision: 098183211ad5bb4f
+previous: guide-lisez-moi
+next:
+revision: aaf2a8970ee4e918
 ---
+
+## The rendered audio differs from the preview {#first-check}
+
+Check the selected range, active track and master effects. When exporting a selection with reverb or delay, inspect the rendered end to confirm that the effect tail is present.
 
 ## A model or engine is unavailable {#installation}
 

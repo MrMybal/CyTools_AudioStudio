@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "CyTools_AudioStudio",
   "logo": "assets/app-logo.png",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "defaultLocale": "en",
   "locales": [
     {
@@ -115,6 +115,28 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "plugins-audio-vst3-clap-lv2-jsfx",
+          "start": 38,
+          "end": 38
+        },
+        {
+          "anchor": "utilisation",
+          "start": 47,
+          "end": 1060
+        },
+        {
+          "anchor": "scripts-jsfx",
+          "start": 1076,
+          "end": 1902
+        },
+        {
+          "anchor": "execution-et-limites-verifiees",
+          "start": 1935,
+          "end": 2611
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -128,6 +150,8 @@
       "section": "Guide",
       "order": 10,
       "parent": "overview",
+      "previous": "installation#start",
+      "next": "troubleshooting",
       "revision": "d393ef81b1fe1a3e",
       "locale": "en",
       "html": "<h2 id=\"cytools-audiostudio\">CyTools Audio Studio<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/cytools-audiostudio\" aria-label=\"Link to CyTools Audio Studio\">#</a></h2><p>Standalone audio studio: multi-track editor with per-track inserts (106 native effects including 92 real-time, plugins VST3, each with its own interface), automation, master bus, effects and plugins VST3 in workflows (with rendering of the tail of reverb/delay), sound effects generation, music and voice creation, voice presets, mastering, optional text assistant. One application replaces CyTools_AudioGen, ACE-Step 1.5, FishSpeech S2 Pro, Piper TTS and Qwen3-TTS.</p>\n<h2 id=\"demarrer\">Start<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/demarrer\" aria-label=\"Link to Start\">#</a></h2><p>Double-click <code>CyTools_AudioStudio.exe</code>. No terminal, no JSON to edit.</p>\n<p>Tabs :</p>\n<ul>\n<li>Editor: import WAV, FLAC, MP3, OGG, AAC and other supported audio, or record from the microphone. A session contains tracks and clips; save sessions under <code>data/sessions</code>. The toolbar groups Session, Transport, Output, Display, Options and Export. Each control has a tooltip.<ul>\n<li>Add an empty track with + Track. Tracks have gain, pan, mute and solo controls. All clips on a track pass through its insert chain. Drag a clip’s title bar to move it in time or to another track; moving it to another track applies that track’s effects. Drag its left or right edge for non-destructive trimming, and its upper corner handle for a fade. The context menu offers deletion, duplication, reverse playback, splitting, moving to the cursor and moving to another track. Drag inside the waveform to select audio. Cut, copy, paste, delete, trim, silence and split selections, with undo/redo. Apply an effect with preview or apply a workflow to a selection.</li>\n<li>Navigate with the wheel to zoom. Shift+wheel, right/middle dragging, Space+dragging, the Hand tool (H), the scrollbar and the overview pan horizontally. Double-click the overview for the complete view. Click or drag the ruler to place the cursor. Ctrl+wheel zooms vertically; drag a track’s lower edge to resize it. Shortcuts include Space, Ctrl+Z/Y, Ctrl+X/C/V, Delete, Home, Esc, H and F.</li>\n<li>The FX button on a track or the Master row opens its insert chain in the lower panel. Add, remove, bypass or drag effects and VST3 plugins to reorder them. Each effect has its own controls and meters: input/output waveforms and spectra, compressor transfer and gain-reduction curves, EQ bands, multiband crossovers, reverb decay, delay echoes, LFO, stereo scope and analyzers. Listen during playback. Select the sidechain for ducking, a triggered gate or a vocoder carrier. Save per-effect and per-plugin presets, bake an insert into a clip including its tail, or send the chain to Workflows. Inserts belong to the selected track or Master.</li>\n<li>Drop audio on a track to create a clip at the pointer when space is free, otherwise after its last clip. Drop below the tracks to create a new track. An empty track retains its inserts. Drop a session folder to open it, a workflow JSON to load it, or an impulse response for convolution. Effect and plugin lists have a search field insensitive to accents and case; Enter selects the first match.</li>\n<li>The A button chooses an automation lane for track/Master gain, pan, mute or any insert parameter. Right-click an effect control to show its curve. Click to add a point, drag to move it, and double-click or right-click to remove it. Ctrl+drag selects. Write automation records control changes during playback. Buffer size (256–4096) and DSP load appear in Transport.</li>\n<li>Export the mix as WAV, FLAC, MP3, OGG or AAC. Rendering includes track inserts, automation and Master effects and can extend until the effect tails become silent.</li>\n</ul>\n</li>\n<li>Generate : sound effects (procedural synthesis or AudioLDM), music (ACE-Step 1.5 : song, remix, editing a section, writing lyrics), voice (Piper CPU, Qwen3-TTS, Fish Speech S2 Pro, or a saved preset). Each generation can go through a post-processing workflow and is automatically added to the editor.</li>\n<li>Effects (106) : compressor, vintage compressor (opto / VCA / FET / vari-mu), expander, noise gate, limiter, lookahead maximizer, multiband compressor, EQ dynamic, de-esser, transient shaper; parametric EQ 8-band, graphic EQ 10-band, tilt, high-pass/low-pass, band-pass, notch, peak, bell, ladder filter, auto-wah, ladder filter LFO; reverb (JUCE, hall/plaque/room/chamber/cathedral/spring by impulse response, convolution on file, shimmer, gated), delay, ping-pong delay, multi-tap delay, band delay, tempo delay, double L/R delay, inverted delay, Haas. chorus, ensemble chorus, doubler, flanger, phaser, vibrato, tremolo, auto-pan, ring modulator, frequency shifter, rotating cabinet, resonator, real-time time transposer, octave / sub-bass; tape and tube saturation, overdrive, fuzz, wavefolder, exciter, guitar / bass amplifier (clean, crunch, lead, bass + speaker cabinets 1x12/2x12/4x12/1x15), cabinet only, multiband saturation, distortion, clipping, bitcrush, sample rate reducer, telephone, vinyl, cassette, codecs GSM/MP3; vocoder, formant filter, pitch correction (auto-tune, pitch choice), harmonizer; stutter and trance gate (16-step motif, tempo) ; width stereo, 3-band stereo imager, mid/side, panoramic, balance, bass in mono, channel tool; anti-rumble, click removal, real-time spectral noise reduction (learned or adaptive profile, 75 ms latency) ; analyzer, loudness meter LUFS, test generator, dither; utilities and file-wide effects (normalization, LUFS, fades, inversion, transposition, time stretch, noise reduction, resampling...).</li>\n<li>Workflows : native and plugin VST3 effect chain, &#39;extend until silence&#39; setting (reverb or delay are never cut off), save/load, apply to selection, all tracks, or files in batch.</li>\n<li>Plugins : VST3 folders, scan in a separate process (a plugin that crashes does not close the application), catalog, open plugin window (state is preserved in the workflow).</li>\n<li>Models : engines (PyTorch CUDA, Piper) and models: state, size, source, license, Download / Resume / Repair / Verify / Delete, accept personal licenses.</li>\n<li>Updates : GitHub application updates (repository to configure), engine source updates (pinned revisions) with rollback; weights follow their own catalog.</li>\n<li>Options : language (english by default, french), theme (medium grey, light grey, amber night, violet, navy blue), density (compact or comfortable), text size, licenses, save/load configuration, shared storage.</li>\n<li>Interface : designed with CyUI, the Cy* software interface library (Python port in <code>app/gui/cyui</code>). Toolbars are icon buttons with a tooltip naming the action and its shortcut (Space, Ctrl+O, Ctrl+S, Ctrl+Z, Ctrl+Y, Ctrl+X/C/V, Del, H, F). The status bar at the bottom displays the last message, ongoing jobs (progress, cancel button) and the audio engine status; events also appear as notifications.</li>\n</ul>\n<h2 id=\"traitement-par-lots-d-une-session-cli-mcp-sans-interface\">Batch processing of a session (CLI / MCP, without interface)<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/traitement-par-lots-d-une-session-cli-mcp-sans-interface\" aria-label=\"Link to Batch processing of a session (CLI / MCP, without interface)\">#</a></h2><p>Prepare the project in the editor (background tracks, one &#39;placement&#39; track with its insert chain and automation, master inserts), save the session, then control it from a script :</p>\n<ul>\n<li><code>batch_session</code> : renders the session once for each input sound; each sound replaces the audio of the placeholder track (its chain, its curves, its gain and its position are kept), the mix is rendered with the tail, then the next sound takes its place. Output: a file per sound in the chosen folder.</li>\n<li><code>edit_session</code> : scripted actions (add / replace / delete a track, place a chain of effects or a workflow, set the master and effect tail), save and render in the same call.</li>\n</ul>\n<p>Example (Windows ; under Linux <code>runtime/python/bin/python</code>, not executed by the author)</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copy</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">.\\runtime\\python\\Scripts\\python.exe app\\tool.py invoke batch_session --params &quot;{\\&quot;session\\&quot;: \\&quot;D:/x/data/sessions/modele\\&quot;, \\&quot;inputs\\&quot;: [\\&quot;D:/sons/a.wav\\&quot;, \\&quot;D:/sons/b.wav\\&quot;], \\&quot;slot\\&quot;: {\\&quot;track\\&quot;: \\&quot;Voice\\&quot;}, \\&quot;output_dir\\&quot;: \\&quot;D:/rendus\\&quot;, \\&quot;suffix\\&quot;: \\&quot;_mix\\&quot;}&quot;</span></code></pre></div><p>Input paths must be absolute. See <a href=\"#/en/operations\">Automation and API</a> for operation parameters.</p>\n<h2 id=\"voix-presets-et-annotations\">Voice: presets and annotations<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/voix-presets-et-annotations\" aria-label=\"Link to Voice: presets and annotations\">#</a></h2><p>After generation, saving a preset preserves the engine, model, and all parameters (including the reference voice with its fingerprint): the same voice is regenerated with new text. Qwen3-TTS (model 1.7B CustomVoice) accepts <code>[tone: chuchoté]</code> and <code>[pause: 500ms]</code> in the text. Operation <code>prepare_tts_text</code> (heuristic or assistant Qwen3-1.7B) prepares these annotations, or dialogue turns for Fish Speech; an AI controlling the tool via MCP can do this itself.</p>\n<h2 id=\"emplacements\">Locations<a class=\"heading-anchor\" href=\"#/en/guide-lisez-moi/emplacements\" aria-label=\"Link to Locations\">#</a></h2><ul>\n<li><code>runtime/python</code> : Python from the application ; <code>runtime/engines</code> : engine environments ; <code>runtime/sources</code> : pinned Fish Speech sources and ACE-Step.</li>\n</ul>\n",
@@ -161,6 +185,33 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "cytools-audiostudio",
+          "start": 23,
+          "end": 489
+        },
+        {
+          "anchor": "demarrer",
+          "start": 498,
+          "end": 6592
+        },
+        {
+          "anchor": "traitement-par-lots-d-une-session-cli-mcp-sans-interface",
+          "start": 6656,
+          "end": 7752
+        },
+        {
+          "anchor": "voix-presets-et-annotations",
+          "start": 7786,
+          "end": 8239
+        },
+        {
+          "anchor": "emplacements",
+          "start": 8252,
+          "end": 8397
+        }
       ],
       "languages": [
         "powershell"
@@ -196,6 +247,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "workflow",
+          "start": 196,
+          "end": 550
+        },
+        {
+          "anchor": "requirements",
+          "start": 583,
+          "end": 948
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -213,15 +276,22 @@
       "section": "Guide",
       "order": 5,
       "parent": "overview",
-      "revision": "0c2fda8725a2a3ee",
+      "previous": "overview#getting-started",
+      "next": "guide-lisez-moi#demarrer",
+      "revision": "487e0f2bd4709cb7",
       "locale": "en",
-      "html": "<h2 id=\"start\">Start the application<a class=\"heading-anchor\" href=\"#/en/installation/start\" aria-label=\"Link to Start the application\">#</a></h2><p>Open <code>CyTools_AudioStudio.exe</code> on Windows. If the private runtime is missing, follow the installation steps in <a href=\"#/en/guide-readme\">Features and installation</a>. Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation.</p>\n<h2 id=\"models\">Engines and models<a class=\"heading-anchor\" href=\"#/en/installation/models\" aria-label=\"Link to Engines and models\">#</a></h2><p>Procedural audio and installed engines have different requirements. Neural generation runs in backend-specific environments. Plugin support depends on the format and the installed host components; VST2 and ASIO are not provided.</p>\n<p>Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings.</p>\n<h2 id=\"storage\">Storage<a class=\"heading-anchor\" href=\"#/en/installation/storage\" aria-label=\"Link to Storage\">#</a></h2><p>Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models.</p>\n<h2 id=\"shared-models\">Shared models with CyModelHub<a class=\"heading-anchor\" href=\"#/en/installation/shared-models\" aria-label=\"Link to Shared models with CyModelHub\">#</a></h2><p>Install <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> separately to share\nmodels on this computer. At startup the application registers the persistent models\nit detects. A compatible, verified model can be used at its existing location.\nOpen <strong>Options → Shared models</strong> to see the last synchronization, review errors\nor refresh the catalogue. Existing models remain usable when the Hub is unavailable.</p>\n<p>Through CLI/MCP, use <code>model_hub_sync_status</code> to read the report, <code>model_hub_sync</code>\nto refresh and <code>model_hub_check</code> to check a model&#39;s availability and integrity.</p>\n",
-      "text": "Start the application # Open CyTools_AudioStudio.exe on Windows. If the private runtime is missing, follow the installation steps in Features and installation . Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation. Engines and models # Procedural audio and installed engines have different requirements. Neural generation runs in backend-specific environments. Plugin support depends on the format and the installed host components; VST2 and ASIO are not provided. Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings. Storage # Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models. Shared models with CyModelHub # Install CyModelHub separately to share models on this computer. At startup the application registers the persistent models it detects. A compatible, verified model can be used at its existing location. Open Options → Shared models to see the last synchronization, review errors or refresh the catalogue. Existing models remain usable when the Hub is unavailable. Through CLI/MCP, use model_hub_sync_status to read the report, model_hub_sync to refresh and model_hub_check to check a model's availability and integrity.",
+      "html": "<h2 id=\"start\">Start the application<a class=\"heading-anchor\" href=\"#/en/installation/start\" aria-label=\"Link to Start the application\">#</a></h2><p>Open <code>CyTools_AudioStudio.exe</code> on Windows. If the private runtime is missing, follow the installation steps in <a href=\"#/en/guide-readme\">Features and installation</a>. Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation.</p>\n<h3 id=\"cyinstaller-releases\">Install and update with CyInstaller<a class=\"heading-anchor\" href=\"#/en/installation/cyinstaller-releases\" aria-label=\"Link to Install and update with CyInstaller\">#</a></h3><p>Get the Windows setup or the Linux .run/.deb from <a href=\"https://github.com/MrMybal/CyTools_AudioStudio/releases/latest\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub Releases</a>. The complete portable ZIP contains its own updater and runs from a writable folder. Open <strong>Updates</strong> to use that copy’s local CyInstaller engine. It verifies GitHub downloads over HTTPS with SHA-256. The Debian package uses APT and keeps this Tool’s working data in the user’s XDG data directory. Use a separate directory for the first installation when replacing a release published before CyInstaller and keep an external backup of data.</p>\n<h2 id=\"models\">Engines and models<a class=\"heading-anchor\" href=\"#/en/installation/models\" aria-label=\"Link to Engines and models\">#</a></h2><p>Procedural audio and installed engines have different requirements. Neural generation runs in backend-specific environments. Plugin support depends on the format and the installed host components; VST2 and ASIO are not provided.</p>\n<p>Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings.</p>\n<h2 id=\"storage\">Storage<a class=\"heading-anchor\" href=\"#/en/installation/storage\" aria-label=\"Link to Storage\">#</a></h2><p>Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models.</p>\n<h2 id=\"shared-models\">Shared models with CyModelHub<a class=\"heading-anchor\" href=\"#/en/installation/shared-models\" aria-label=\"Link to Shared models with CyModelHub\">#</a></h2><p>Install <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> separately to share\nmodels on this computer. At startup the application registers the persistent models\nit detects. A compatible, verified model can be used at its existing location.\nOpen <strong>Options → Shared models</strong> to see the last synchronization, review errors\nor refresh the catalogue. Existing models remain usable when the Hub is unavailable.</p>\n<p>Through CLI/MCP, use <code>model_hub_sync_status</code> to read the report, <code>model_hub_sync</code>\nto refresh and <code>model_hub_check</code> to check a model&#39;s availability and integrity.</p>\n",
+      "text": "Start the application # Open CyTools_AudioStudio.exe on Windows. If the private runtime is missing, follow the installation steps in Features and installation . Launchers and engine requirements differ by application; do not assume that a copied source folder is a portable installation. Install and update with CyInstaller # Get the Windows setup or the Linux .run/.deb from GitHub Releases . The complete portable ZIP contains its own updater and runs from a writable folder. Open Updates to use that copy’s local CyInstaller engine. It verifies GitHub downloads over HTTPS with SHA-256. The Debian package uses APT and keeps this Tool’s working data in the user’s XDG data directory. Use a separate directory for the first installation when replacing a release published before CyInstaller and keep an external backup of data. Engines and models # Procedural audio and installed engines have different requirements. Neural generation runs in backend-specific environments. Plugin support depends on the format and the installed host components; VST2 and ASIO are not provided. Read the licence and source shown for each component before downloading. When access is restricted, open the official model page, obtain access with your account and authenticate locally. Do not paste credentials into generation settings. Storage # Keep application data and model weights separate from the application files. Check the selected installation folder and available disk space before starting a large download. Changing a download-cache setting does not move existing models. Shared models with CyModelHub # Install CyModelHub separately to share models on this computer. At startup the application registers the persistent models it detects. A compatible, verified model can be used at its existing location. Open Options → Shared models to see the last synchronization, review errors or refresh the catalogue. Existing models remain usable when the Hub is unavailable. Through CLI/MCP, use model_hub_sync_status to read the report, model_hub_sync to refresh and model_hub_check to check a model's availability and integrity.",
       "headings": [
         {
           "id": "start",
           "text": "Start the application",
           "level": 2
+        },
+        {
+          "id": "cyinstaller-releases",
+          "text": "Install and update with CyInstaller",
+          "level": 3
         },
         {
           "id": "models",
@@ -240,11 +310,39 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "start",
+          "start": 24,
+          "end": 287
+        },
+        {
+          "anchor": "cyinstaller-releases",
+          "start": 326,
+          "end": 829
+        },
+        {
+          "anchor": "models",
+          "start": 851,
+          "end": 1318
+        },
+        {
+          "anchor": "storage",
+          "start": 1329,
+          "end": 1568
+        },
+        {
+          "anchor": "shared-models",
+          "start": 1601,
+          "end": 2119
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
       "links": [
         "#/en/guide-readme",
+        "https://github.com/MrMybal/CyTools_AudioStudio/releases/latest",
         "https://github.com/MrMybal/CyModelHub"
       ],
       "kind": "guide"
@@ -273,6 +371,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "application",
+          "start": 28,
+          "end": 229
+        },
+        {
+          "anchor": "models",
+          "start": 260,
+          "end": 490
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -309,6 +419,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 120,
+          "end": 178
+        },
+        {
+          "anchor": "returns",
+          "start": 189,
+          "end": 306
+        },
+        {
+          "anchor": "behaviour",
+          "start": 330,
+          "end": 511
+        }
       ],
       "languages": [
         "powershell"
@@ -349,6 +476,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 107,
+          "end": 1004
+        },
+        {
+          "anchor": "returns",
+          "start": 1015,
+          "end": 1183
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1207,
+          "end": 1388
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -387,6 +531,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 270,
+          "end": 1055
+        },
+        {
+          "anchor": "returns",
+          "start": 1066,
+          "end": 1260
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1284,
+          "end": 1465
+        }
       ],
       "languages": [
         "powershell"
@@ -427,6 +588,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 69,
+          "end": 715
+        },
+        {
+          "anchor": "returns",
+          "start": 726,
+          "end": 1031
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1055,
+          "end": 1236
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -465,6 +643,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 42,
+          "end": 100
+        },
+        {
+          "anchor": "returns",
+          "start": 111,
+          "end": 182
+        },
+        {
+          "anchor": "behaviour",
+          "start": 206,
+          "end": 396
+        }
       ],
       "languages": [
         "powershell"
@@ -505,6 +700,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 92,
+          "end": 255
+        },
+        {
+          "anchor": "returns",
+          "start": 266,
+          "end": 383
+        },
+        {
+          "anchor": "behaviour",
+          "start": 407,
+          "end": 590
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -543,6 +755,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 110,
+          "end": 307
+        },
+        {
+          "anchor": "returns",
+          "start": 318,
+          "end": 435
+        },
+        {
+          "anchor": "behaviour",
+          "start": 459,
+          "end": 643
+        }
       ],
       "languages": [
         "powershell"
@@ -583,6 +812,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 243,
+          "end": 1160
+        },
+        {
+          "anchor": "returns",
+          "start": 1171,
+          "end": 1352
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1376,
+          "end": 1556
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -621,6 +867,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 97,
+          "end": 214
+        },
+        {
+          "anchor": "returns",
+          "start": 225,
+          "end": 342
+        },
+        {
+          "anchor": "behaviour",
+          "start": 366,
+          "end": 550
+        }
       ],
       "languages": [
         "powershell"
@@ -661,6 +924,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 139,
+          "end": 2139
+        },
+        {
+          "anchor": "returns",
+          "start": 2150,
+          "end": 2613
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2637,
+          "end": 2812
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -699,6 +979,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 210,
+          "end": 1322
+        },
+        {
+          "anchor": "returns",
+          "start": 1333,
+          "end": 1665
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1689,
+          "end": 1880
+        }
       ],
       "languages": [
         "powershell"
@@ -739,6 +1036,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 143,
+          "end": 446
+        },
+        {
+          "anchor": "returns",
+          "start": 457,
+          "end": 1024
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1048,
+          "end": 1230
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -777,6 +1091,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 45,
+          "end": 113
+        },
+        {
+          "anchor": "returns",
+          "start": 124,
+          "end": 241
+        },
+        {
+          "anchor": "behaviour",
+          "start": 265,
+          "end": 448
+        }
       ],
       "languages": [
         "powershell"
@@ -817,6 +1148,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 143,
+          "end": 306
+        },
+        {
+          "anchor": "returns",
+          "start": 317,
+          "end": 434
+        },
+        {
+          "anchor": "behaviour",
+          "start": 458,
+          "end": 633
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -855,6 +1203,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 190,
+          "end": 471
+        },
+        {
+          "anchor": "returns",
+          "start": 482,
+          "end": 609
+        },
+        {
+          "anchor": "behaviour",
+          "start": 633,
+          "end": 807
+        }
       ],
       "languages": [
         "powershell"
@@ -895,6 +1260,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 195,
+          "end": 312
+        },
+        {
+          "anchor": "returns",
+          "start": 323,
+          "end": 440
+        },
+        {
+          "anchor": "behaviour",
+          "start": 464,
+          "end": 647
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -933,6 +1315,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 108,
+          "end": 251
+        },
+        {
+          "anchor": "returns",
+          "start": 262,
+          "end": 379
+        },
+        {
+          "anchor": "behaviour",
+          "start": 403,
+          "end": 585
+        }
       ],
       "languages": [
         "powershell"
@@ -973,6 +1372,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 81,
+          "end": 198
+        },
+        {
+          "anchor": "returns",
+          "start": 209,
+          "end": 326
+        },
+        {
+          "anchor": "behaviour",
+          "start": 350,
+          "end": 533
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1011,6 +1427,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 106,
+          "end": 246
+        },
+        {
+          "anchor": "returns",
+          "start": 257,
+          "end": 374
+        },
+        {
+          "anchor": "behaviour",
+          "start": 398,
+          "end": 583
+        }
       ],
       "languages": [
         "powershell"
@@ -1051,6 +1484,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 34,
+          "end": 151
+        },
+        {
+          "anchor": "returns",
+          "start": 162,
+          "end": 279
+        },
+        {
+          "anchor": "behaviour",
+          "start": 303,
+          "end": 492
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1089,6 +1539,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 160,
+          "end": 414
+        },
+        {
+          "anchor": "returns",
+          "start": 425,
+          "end": 542
+        },
+        {
+          "anchor": "behaviour",
+          "start": 566,
+          "end": 748
+        }
       ],
       "languages": [
         "powershell"
@@ -1129,6 +1596,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 48,
+          "end": 165
+        },
+        {
+          "anchor": "returns",
+          "start": 176,
+          "end": 293
+        },
+        {
+          "anchor": "behaviour",
+          "start": 317,
+          "end": 502
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1167,6 +1651,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 182,
+          "end": 1056
+        },
+        {
+          "anchor": "returns",
+          "start": 1067,
+          "end": 1372
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1396,
+          "end": 1572
+        }
       ],
       "languages": [
         "powershell"
@@ -1207,6 +1708,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 386,
+          "end": 1026
+        },
+        {
+          "anchor": "returns",
+          "start": 1037,
+          "end": 1453
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1477,
+          "end": 1661
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1245,6 +1763,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 107,
+          "end": 493
+        },
+        {
+          "anchor": "returns",
+          "start": 504,
+          "end": 621
+        },
+        {
+          "anchor": "behaviour",
+          "start": 645,
+          "end": 831
+        }
       ],
       "languages": [
         "powershell"
@@ -1285,6 +1820,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 239,
+          "end": 1345
+        },
+        {
+          "anchor": "returns",
+          "start": 1356,
+          "end": 1661
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1685,
+          "end": 1866
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1323,6 +1875,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 54,
+          "end": 119
+        },
+        {
+          "anchor": "returns",
+          "start": 130,
+          "end": 247
+        },
+        {
+          "anchor": "behaviour",
+          "start": 271,
+          "end": 448
+        }
       ],
       "languages": [
         "powershell"
@@ -1363,6 +1932,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 57,
+          "end": 174
+        },
+        {
+          "anchor": "returns",
+          "start": 185,
+          "end": 302
+        },
+        {
+          "anchor": "behaviour",
+          "start": 326,
+          "end": 512
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1401,6 +1987,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 134,
+          "end": 1677
+        },
+        {
+          "anchor": "returns",
+          "start": 1688,
+          "end": 2151
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2175,
+          "end": 2347
+        }
       ],
       "languages": [
         "powershell"
@@ -1441,6 +2044,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 60,
+          "end": 116
+        },
+        {
+          "anchor": "returns",
+          "start": 127,
+          "end": 244
+        },
+        {
+          "anchor": "behaviour",
+          "start": 268,
+          "end": 448
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1479,6 +2099,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 148,
+          "end": 782
+        },
+        {
+          "anchor": "returns",
+          "start": 793,
+          "end": 1098
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1122,
+          "end": 1304
+        }
       ],
       "languages": [
         "powershell"
@@ -1519,6 +2156,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 99,
+          "end": 1931
+        },
+        {
+          "anchor": "returns",
+          "start": 1942,
+          "end": 2405
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2429,
+          "end": 2603
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1557,6 +2211,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 114,
+          "end": 284
+        },
+        {
+          "anchor": "returns",
+          "start": 295,
+          "end": 412
+        },
+        {
+          "anchor": "behaviour",
+          "start": 436,
+          "end": 613
+        }
       ],
       "languages": [
         "powershell"
@@ -1597,6 +2268,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 82,
+          "end": 539
+        },
+        {
+          "anchor": "returns",
+          "start": 550,
+          "end": 678
+        },
+        {
+          "anchor": "behaviour",
+          "start": 702,
+          "end": 890
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1635,6 +2323,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 86,
+          "end": 364
+        },
+        {
+          "anchor": "returns",
+          "start": 375,
+          "end": 484
+        },
+        {
+          "anchor": "behaviour",
+          "start": 508,
+          "end": 692
+        }
       ],
       "languages": [
         "powershell"
@@ -1675,6 +2380,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 163,
+          "end": 348
+        },
+        {
+          "anchor": "returns",
+          "start": 359,
+          "end": 527
+        },
+        {
+          "anchor": "behaviour",
+          "start": 551,
+          "end": 731
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1713,6 +2435,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 177,
+          "end": 404
+        },
+        {
+          "anchor": "returns",
+          "start": 415,
+          "end": 655
+        },
+        {
+          "anchor": "behaviour",
+          "start": 679,
+          "end": 856
+        }
       ],
       "languages": [
         "powershell"
@@ -1753,6 +2492,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 144,
+          "end": 276
+        },
+        {
+          "anchor": "returns",
+          "start": 287,
+          "end": 404
+        },
+        {
+          "anchor": "behaviour",
+          "start": 428,
+          "end": 609
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1791,6 +2547,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 72,
+          "end": 128
+        },
+        {
+          "anchor": "returns",
+          "start": 139,
+          "end": 256
+        },
+        {
+          "anchor": "behaviour",
+          "start": 280,
+          "end": 460
+        }
       ],
       "languages": [
         "powershell"
@@ -1831,6 +2604,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 182,
+          "end": 940
+        },
+        {
+          "anchor": "returns",
+          "start": 951,
+          "end": 1518
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1542,
+          "end": 1722
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1869,6 +2659,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 105,
+          "end": 927
+        },
+        {
+          "anchor": "returns",
+          "start": 938,
+          "end": 1505
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1529,
+          "end": 1699
+        }
       ],
       "languages": [
         "powershell"
@@ -1909,6 +2716,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 305,
+          "end": 2217
+        },
+        {
+          "anchor": "returns",
+          "start": 2228,
+          "end": 2795
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2819,
+          "end": 2995
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -1947,6 +2771,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 135,
+          "end": 1193
+        },
+        {
+          "anchor": "returns",
+          "start": 1204,
+          "end": 1377
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1401,
+          "end": 1574
+        }
       ],
       "languages": [
         "powershell"
@@ -2006,6 +2847,38 @@
         "code-2-L1",
         "code-3-L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "cli",
+          "start": 15,
+          "end": 348
+        },
+        {
+          "anchor": "mcp",
+          "start": 355,
+          "end": 560
+        },
+        {
+          "anchor": "task-files",
+          "start": 574,
+          "end": 778
+        },
+        {
+          "anchor": "operations",
+          "start": 792,
+          "end": 1410
+        },
+        {
+          "anchor": "native-communication",
+          "start": 1434,
+          "end": 2418
+        },
+        {
+          "anchor": "local-mcp-access",
+          "start": 2438,
+          "end": 4148
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2064,10 +2937,12 @@
       "description": "Edit multitrack audio, apply effects and supported plugins, and render sessions. Dedicated workspaces also generate sound effects, music and voices through the installed backends.",
       "section": "Guide",
       "order": 0,
-      "revision": "842a4c0b85beb873",
+      "previous": "",
+      "next": "installation#start",
+      "revision": "cc2c400dcc8ee629",
       "locale": "en",
-      "html": "<p>Edit multitrack audio, apply effects and supported plugins, and render sessions. Dedicated workspaces also generate sound effects, music and voices through the installed backends.</p>\n<h2 id=\"getting-started\">Getting started<a class=\"heading-anchor\" href=\"#/en/overview/getting-started\" aria-label=\"Link to Getting started\">#</a></h2><ol>\n<li>Open the editor and import audio, or choose a sound, music or voice generation workspace.</li>\n<li>Set the processing or generation parameters. Install only the backend and model needed for the chosen operation.</li>\n<li>Preview the result, then render or export it. Keep effect tails when rendering a session, and use saved workflows or voice presets for repeatable work.</li>\n</ol>\n<p><a href=\"#/en/guide-lisez-moi\">Read the user guide</a>.</p>\n<h2 id=\"topics\">Choose a topic<a class=\"heading-anchor\" href=\"#/en/overview/topics\" aria-label=\"Link to Choose a topic\">#</a></h2><ul>\n<li><a href=\"#/en/installation\">Installation and models</a></li>\n<li><a href=\"#/en/settings\">Settings and saved configurations</a></li>\n<li><a href=\"#/en/troubleshooting\">Troubleshooting</a></li>\n<li><a href=\"#/en/operations\">Automation and API</a></li>\n</ul>\n",
-      "text": "Edit multitrack audio, apply effects and supported plugins, and render sessions. Dedicated workspaces also generate sound effects, music and voices through the installed backends. Getting started # Open the editor and import audio, or choose a sound, music or voice generation workspace. Set the processing or generation parameters. Install only the backend and model needed for the chosen operation. Preview the result, then render or export it. Keep effect tails when rendering a session, and use saved workflows or voice presets for repeatable work. Read the user guide . Choose a topic # Installation and models Settings and saved configurations Troubleshooting Automation and API",
+      "html": "<p>Edit multitrack audio, apply effects and supported plugins, and render sessions. Dedicated workspaces also generate sound effects, music and voices through the installed backends.</p>\n<h2 id=\"getting-started\">Getting started<a class=\"heading-anchor\" href=\"#/en/overview/getting-started\" aria-label=\"Link to Getting started\">#</a></h2><p>Work through this sequence with a short or disposable example before running a large job.</p>\n<ol class=\"content-steps\" role=\"list\"><li><strong class=\"step-title\">Choose a workspace</strong><p>Open the editor and import audio, or choose a sound, music or voice generation workspace.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>The editor shows your audio, or the generation workspace shows its input form.</p>\n</div></li><li><strong class=\"step-title\">Set up the processing</strong><p>Set the processing or generation parameters. Install only the backend and model needed for the chosen operation.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>The selected effect, workflow or model is visible before you run the operation.</p>\n</div><details class=\"step-troubleshooting\"><summary>If this step fails</summary><div><p>Check the backend in <strong>Installation</strong> if the selected generator requires a model.</p>\n</div></details></li><li><strong class=\"step-title\">Preview and render</strong><p>Preview the result, then render or export it. Keep effect tails when rendering a session, and use saved workflows or voice presets for repeatable work.</p>\n<div class=\"step-result\"><strong>Expected result</strong><p>The rendered file can be reviewed outside the session.</p>\n</div></li></ol><figure class=\"diagram\"><svg role=\"img\" aria-label=\"First workflow\" aria-describedby=\"diagram-description-overview-0\" viewBox=\"0 0 800 100\" width=\"800\" height=\"100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-overview-0\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10Z\" style=\"fill:var(--accent,#278169);stroke:none\"/></marker></defs><path d=\"M210 31L285 31\" marker-end=\"url(#arrow-overview-0)\"/><path d=\"M495 31L570 31\" marker-end=\"url(#arrow-overview-0)\"/><rect x=\"0\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"105\" y=\"35\">Choose a workspace</tspan></text><rect x=\"285\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"390\" y=\"35\">Set up the processing</tspan></text><rect x=\"570\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"675\" y=\"35\">Preview and render</tspan></text></svg><figcaption>First workflow</figcaption><details class=\"diagram-description\" id=\"diagram-description-overview-0\"><summary>Read the diagram explanation</summary><p>See what comes before the first result.</p><p>Elements: Choose a workspace · Set up the processing · Preview and render</p><ol><li>Choose a workspace → Set up the processing</li><li>Set up the processing → Preview and render</li></ol></details></figure><p><a href=\"#/en/guide-lisez-moi\">Read the user guide</a>.</p>\n<h2 id=\"topics\">Choose a topic<a class=\"heading-anchor\" href=\"#/en/overview/topics\" aria-label=\"Link to Choose a topic\">#</a></h2><ul>\n<li><a href=\"#/en/installation\">Installation and models</a></li>\n<li><a href=\"#/en/settings\">Settings and saved configurations</a></li>\n<li><a href=\"#/en/troubleshooting\">Troubleshooting</a></li>\n<li><a href=\"#/en/operations\">Automation and API</a></li>\n</ul>\n",
+      "text": "Edit multitrack audio, apply effects and supported plugins, and render sessions. Dedicated workspaces also generate sound effects, music and voices through the installed backends. Getting started # Work through this sequence with a short or disposable example before running a large job. Choose a workspace Open the editor and import audio, or choose a sound, music or voice generation workspace. Expected result The editor shows your audio, or the generation workspace shows its input form. Set up the processing Set the processing or generation parameters. Install only the backend and model needed for the chosen operation. Expected result The selected effect, workflow or model is visible before you run the operation. If this step fails Check the backend in Installation if the selected generator requires a model. Preview and render Preview the result, then render or export it. Keep effect tails when rendering a session, and use saved workflows or voice presets for repeatable work. Expected result The rendered file can be reviewed outside the session. Choose a workspace Set up the processing Preview and render First workflow Read the diagram explanation See what comes before the first result. Elements: Choose a workspace · Set up the processing · Preview and render Choose a workspace → Set up the processing Set up the processing → Preview and render Read the user guide . Choose a topic # Installation and models Settings and saved configurations Troubleshooting Automation and API",
       "headings": [
         {
           "id": "getting-started",
@@ -2081,6 +2956,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "getting-started",
+          "start": 198,
+          "end": 1387
+        },
+        {
+          "anchor": "topics",
+          "start": 1405,
+          "end": 1497
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2113,7 +3000,7 @@
         "assets/52e713af79f1a137.png"
       ],
       "links": [],
-      "kind": "media"
+      "kind": "guide"
     },
     {
       "id": "settings",
@@ -2144,6 +3031,23 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "appearance",
+          "start": 13,
+          "end": 208
+        },
+        {
+          "anchor": "configurations",
+          "start": 225,
+          "end": 618
+        },
+        {
+          "anchor": "help",
+          "start": 637,
+          "end": 848
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2157,11 +3061,18 @@
       "section": "Guide",
       "order": 70,
       "parent": "overview",
-      "revision": "098183211ad5bb4f",
+      "previous": "guide-lisez-moi",
+      "next": "",
+      "revision": "aaf2a8970ee4e918",
       "locale": "en",
-      "html": "<h2 id=\"installation\">A model or engine is unavailable<a class=\"heading-anchor\" href=\"#/en/troubleshooting/installation\" aria-label=\"Link to A model or engine is unavailable\">#</a></h2><p>Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying.</p>\n<h2 id=\"jobs\">A job fails or takes too long<a class=\"heading-anchor\" href=\"#/en/troubleshooting/jobs\" aria-label=\"Link to A job fails or takes too long\">#</a></h2><p>Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files.</p>\n<h2 id=\"outputs\">Keep the output<a class=\"heading-anchor\" href=\"#/en/troubleshooting/outputs\" aria-label=\"Link to Keep the output\">#</a></h2><p>Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.</p>\n",
-      "text": "A model or engine is unavailable # Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying. A job fails or takes too long # Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files. Keep the output # Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.",
+      "html": "<h2 id=\"first-check\">The rendered audio differs from the preview<a class=\"heading-anchor\" href=\"#/en/troubleshooting/first-check\" aria-label=\"Link to The rendered audio differs from the preview\">#</a></h2><p>Check the selected range, active track and master effects. When exporting a selection with reverb or delay, inspect the rendered end to confirm that the effect tail is present.</p>\n<h2 id=\"installation\">A model or engine is unavailable<a class=\"heading-anchor\" href=\"#/en/troubleshooting/installation\" aria-label=\"Link to A model or engine is unavailable\">#</a></h2><p>Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying.</p>\n<h2 id=\"jobs\">A job fails or takes too long<a class=\"heading-anchor\" href=\"#/en/troubleshooting/jobs\" aria-label=\"Link to A job fails or takes too long\">#</a></h2><p>Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files.</p>\n<h2 id=\"outputs\">Keep the output<a class=\"heading-anchor\" href=\"#/en/troubleshooting/outputs\" aria-label=\"Link to Keep the output\">#</a></h2><p>Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.</p>\n",
+      "text": "The rendered audio differs from the preview # Check the selected range, active track and master effects. When exporting a selection with reverb or delay, inspect the rendered end to confirm that the effect tail is present. A model or engine is unavailable # Check the installation status of the selected backend, not just whether a folder exists. Complete missing downloads, confirm the model format and check its hardware requirements. For restricted models, obtain access on the official site before retrying. A job fails or takes too long # Open the application log and read the latest error. Select the relevant lines and copy them, or copy the complete log when reporting a problem. Check source paths, free disk space and RAM/VRAM. Cancel a running job through the application and allow its worker to stop before changing or removing its files. Keep the output # Open or export the result before ending an AI task. Temporary task files can be cleaned up when the task finishes. Keep wanted outputs in a separate destination; do not use the Tool’s private job folder as permanent project storage.",
       "headings": [
+        {
+          "id": "first-check",
+          "text": "The rendered audio differs from the preview",
+          "level": 2
+        },
         {
           "id": "installation",
           "text": "A model or engine is unavailable",
@@ -2179,6 +3090,28 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "first-check",
+          "start": 46,
+          "end": 222
+        },
+        {
+          "anchor": "installation",
+          "start": 258,
+          "end": 511
+        },
+        {
+          "anchor": "jobs",
+          "start": 544,
+          "end": 850
+        },
+        {
+          "anchor": "outputs",
+          "start": 869,
+          "end": 1101
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2219,6 +3152,28 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "plugins-audio-vst3-clap-lv2-jsfx",
+          "start": 39,
+          "end": 39
+        },
+        {
+          "anchor": "utilisation",
+          "start": 54,
+          "end": 1218
+        },
+        {
+          "anchor": "scripts-jsfx",
+          "start": 1234,
+          "end": 2177
+        },
+        {
+          "anchor": "execution-et-limites-verifiees",
+          "start": 2211,
+          "end": 2986
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2233,6 +3188,8 @@
       "section": "Guide",
       "order": 10,
       "parent": "overview",
+      "previous": "installation#start",
+      "next": "troubleshooting",
       "sourceRevision": "d393ef81b1fe1a3e",
       "locale": "fr",
       "html": "<h2 id=\"cytools-audiostudio\">CyTools AudioStudio<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/cytools-audiostudio\" aria-label=\"Lien vers CyTools AudioStudio\">#</a></h2><p>Studio audio autonome : éditeur multipiste avec inserts par piste (106 effets natifs dont 92 en temps réel, plugins VST3, chacun avec son interface), automation, bus master, effets et plugins VST3 en workflows (avec rendu de la queue de reverb/delay), génération de bruitages, de musique et de voix, presets de voix, mastering, assistant texte optionnel. Une seule application remplace CyTools_AudioGen, ACE-Step 1.5, FishSpeech S2 Pro, Piper TTS et Qwen3-TTS.</p>\n<h2 id=\"demarrer\">Démarrer<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/demarrer\" aria-label=\"Lien vers Démarrer\">#</a></h2><p>Double-cliquer <code>CyTools_AudioStudio.exe</code>. Aucun terminal, aucun JSON à éditer.</p>\n<p>Onglets :</p>\n<ul>\n<li><strong>Editor</strong> : ouvrir/importer des fichiers (WAV, FLAC, MP3, OGG, AAC…), enregistrer depuis le micro, plusieurs pistes (volume, pan, muet, solo, déplacement Alt+glisser), sélection à la souris, couper/copier/coller/supprimer/rogner/silence/scinder, annuler/rétablir, effets sur la sélection avec pré-écoute, application d&#39;un workflow à la sélection, export du mixage (wav/flac/mp3/ogg/aac), sessions (dossier <code>data/sessions</code>). La barre au-dessus de la timeline est rangée en groupes titrés : Session, Transport, Sortie, Affichage, Options, Export ; chaque contrôle a une info-bulle. Le bouton <strong>+ Piste</strong> (coin en haut à gauche de la timeline) ajoute une piste vide. Une piste contient plusieurs clips, qui passent tous par les effets de la piste. Gestes sur un clip : glisser sa barre de titre pour le déplacer dans le temps, ou vers le haut / le bas pour le mettre sur une autre piste (il prend alors les effets de cette piste) ; glisser un bord gauche ou droit pour le rogner (l&#39;audio est conservé, on peut revenir en arrière) ; glisser la poignée carrée d&#39;un coin du haut pour un fondu entrant ou sortant (la poignée suit la fin du fondu) ; clic droit pour le menu (supprimer le clip, dupliquer, inverser (lecture à l&#39;envers), scinder en deux clips, déplacer au curseur, déplacer vers une autre piste). Glisser dans la forme d&#39;onde sélectionne une zone. Navigation : molette = zoom, Maj+molette, glisser avec le bouton droit ou le bouton du milieu, Espace+glisser, l&#39;outil <strong>Main</strong> (H), la barre de défilement ou la <strong>vue d&#39;ensemble</strong> en bas (double-clic = tout afficher) = se déplacer de gauche à droite ; clic ou glisser dans la règle = curseur ; Ctrl+molette = zoom vertical ; bord bas d&#39;une piste = hauteur. Raccourcis : Espace lecture, Ctrl+Z/Y, Ctrl+X/C/V, Suppr, Début, Échap, H (main), F (panneau FX). <strong>Inserts</strong> : le bouton <strong>FX</strong> d&#39;une piste (ou du <strong>Master</strong>, dernière ligne) ouvre le panneau du bas : chaîne d&#39;effets et de plugins VST3 de cette piste, activés/contournés, réordonnés, avec l&#39;interface de l&#39;effet sélectionné (mesures d&#39;entrée/sortie, forme d&#39;onde et spectromètre temps réel de ce qui entre et sort de l&#39;effet, courbe de transfert et réduction de gain du compresseur, spectre et points déplaçables de l&#39;EQ, bandes du compresseur multibande, décroissance de la réverbération, échos du délai, LFO, goniomètre, analyseur...). Tout s&#39;entend pendant la lecture. Le side-chain (ducking, gate déclenché, porteuse du vocoder) se choisit dans l&#39;insert. Presets par effet et par plugin, « Depuis le workflow » / « Vers le workflow », « Figer » (rend la chaîne dans le clip, queue comprise). L&#39;export du mixage passe par les inserts, l&#39;automation et le master et prolonge le rendu jusqu&#39;au silence. <strong>Les effets appartiennent à une piste ou au master</strong>, jamais à tout l&#39;éditeur : un clic sur une piste (ou sur la ligne Master) affiche sa chaîne dans le panneau FX ; ajouter, retirer, contourner, glisser pour réordonner, figer dans le clip, ou envoyer vers l&#39;onglet Workflows. <strong>Glisser-déposer</strong> : un son déposé sur une piste devient un clip de cette piste, à l&#39;instant sous la souris si la place est libre, sinon juste après son dernier clip ; déposé sous les pistes, il crée une nouvelle piste ; une piste vide (bouton <strong>+ Piste</strong>) le prend en gardant ses inserts. Un dossier de session l&#39;ouvre, un workflow .json le charge, une réponse impulsionnelle déposée sur l&#39;effet de convolution est utilisée par lui. Les inserts et les éléments de chaîne se réordonnent par glisser-déposer. <strong>Recherche</strong> : chaque liste d&#39;effets ou de plugins a un champ de recherche (sans accents ni majuscules, sur le nom, la catégorie et la description ; Entrée = premier résultat). <strong>Automation</strong> : le bouton <strong>A</strong> d&#39;une piste (ou du master) choisit la courbe affichée (volume, panoramique, muet, tout paramètre d&#39;insert ; clic droit sur un bouton d&#39;effet = sa courbe). Clic sur la piste = nouveau point, glisser = déplacer, double-clic ou clic droit sur un point = supprimer (Ctrl+glisser sélectionne toujours). « Écrire l&#39;automation » enregistre les mouvements des boutons pendant la lecture. Le tampon audio (256 à 4096) et la charge DSP sont dans la barre de transport.</li>\n<li><strong>Generate</strong> : bruitages (synthé procédural instantané ou AudioLDM), musique (ACE-Step 1.5 : chanson, remix, retouche d&#39;une section, écriture de paroles), voix (Piper CPU, Qwen3-TTS, Fish Speech S2 Pro, ou un preset sauvegardé). Chaque génération peut passer par un workflow de post-traitement et s&#39;ajoute automatiquement à l&#39;éditeur.</li>\n<li><strong>Effets</strong> (106) : compresseur, <strong>compresseur vintage (opto / VCA / FET / vari-mu)</strong>, expandeur, noise gate, limiteur, <strong>maximiseur à anticipation</strong>, compresseur multibande, <strong>EQ dynamique</strong>, de-esser, modeleur de transitoires ; EQ paramétrique 8 bandes, EQ graphique 10 bandes, tilt, passe-haut/bas, passe-bande, coupe-bande, plateaux, cloche, filtre ladder, auto-wah, filtre LFO ; réverbérations (JUCE, hall/plaque/pièce/chambre/cathédrale/ressort par réponse impulsionnelle, convolution sur fichier, <strong>shimmer</strong>, <strong>gated</strong>), délai, délai ping-pong, délai multi-tap, <strong>délai à bande</strong>, <strong>délai au tempo</strong>, <strong>double délai G/D</strong>, <strong>délai inversé</strong>, Haas ; chorus, <strong>chorus ensemble</strong>, <strong>doubleur</strong>, flanger, phaser, vibrato, trémolo, auto-pan, modulateur en anneau, <strong>décaleur de fréquence</strong>, <strong>cabine rotative</strong>, <strong>résonateur</strong>, <strong>transposition temps réel</strong>, <strong>octaveur / sub-bass</strong> ; saturation bande, lampes, overdrive, fuzz, repli d&#39;onde, exciter, <strong>ampli guitare / basse</strong> (clean, crunch, lead, bass + baffles 1x12/2x12/4x12/1x15), <strong>baffle</strong> seul, <strong>saturation multibande</strong>, distorsion, écrêtage, bitcrush, réducteur d&#39;échantillonnage, téléphone, vinyle, <strong>cassette</strong>, codecs GSM/MP3 ; vocoder, <strong>filtre de formants</strong>, <strong>correction de hauteur (auto-tune, gamme au choix)</strong>, <strong>harmoniseur</strong> ; <strong>stutter</strong> et <strong>trance gate</strong> (motif 16 pas, tempo) ; largeur stéréo, <strong>imageur stéréo 3 bandes</strong>, <strong>mid/side</strong>, panoramique, balance, basses en mono, <strong>outil de canaux</strong> ; <strong>anti-ronflement</strong>, <strong>dé-clic</strong>, <strong>réduction de bruit spectrale temps réel</strong> (profil appris ou adaptatif, 75 ms de latence) ; analyseur, <strong>loudness-mètre LUFS</strong>, <strong>générateur de test</strong>, <strong>dither</strong> ; utilitaires et effets sur fichier entier (normalisation, LUFS, fondus, inversion, transposition, time stretch, réduction de bruit, rééchantillonnage...).</li>\n<li><strong>Workflows</strong> : chaîne d&#39;effets natifs et de plugins VST3, réglage « prolonger jusqu&#39;au silence » (la reverb ou le delay ne sont jamais coupés), sauvegarde/chargement, application à la sélection, à toutes les pistes ou à des fichiers par lot.</li>\n<li><strong>Plugins</strong> : dossiers VST3, scan dans un processus séparé (un plugin qui plante ne ferme pas l&#39;application), catalogue, ouverture de la fenêtre du plugin (l&#39;état est conservé dans le workflow).</li>\n<li><strong>Models</strong> : moteurs (PyTorch CUDA, Piper) et modèles : état, taille, source, licence, Télécharger / Reprendre / Réparer / Vérifier / Supprimer, acceptation personnelle des licences.</li>\n<li><strong>Updates</strong> : mises à jour GitHub de l&#39;application (dépôt à configurer), des sources moteur (révisions épinglées) avec retour arrière ; les poids suivent leur propre catalogue.</li>\n<li><strong>Options</strong> : langue (anglais par défaut, français), thème (gris moyen, gris clair, nuit ambrée, violet, bleu marine), densité (compacte ou confortable), taille du texte, licences, sauvegarde/chargement de configuration, stockage partagé.</li>\n<li><strong>Interface</strong> : dessinée avec CyUI, la bibliothèque d&#39;interface des logiciels Cy* (portage Python dans <code>app/gui/cyui</code>). Les barres d&#39;outils sont des boutons-icônes avec une info-bulle qui nomme l&#39;action et son raccourci (Espace, Ctrl+O, Ctrl+S, Ctrl+Z, Ctrl+Y, Ctrl+X/C/V, Suppr, H, F). La barre d&#39;état en bas affiche le dernier message, les jobs en cours (progression, bouton pour annuler) et l&#39;état du moteur audio ; les événements apparaissent aussi en notification.</li>\n</ul>\n<h2 id=\"traitement-par-lots-d-une-session-cli-mcp-sans-interface\">Traitement par lots d&#39;une session (CLI / MCP, sans interface)<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/traitement-par-lots-d-une-session-cli-mcp-sans-interface\" aria-label=\"Lien vers Traitement par lots d&#39;une session (CLI / MCP, sans interface)\">#</a></h2><p>Préparez le projet dans l&#39;éditeur (pistes de fond, une piste « emplacement » avec sa chaîne d&#39;inserts et son automation, inserts du master), enregistrez la session, puis pilotez-la par script :</p>\n<ul>\n<li><code>batch_session</code> : rend la session une fois par son d&#39;entrée ; chaque son remplace l&#39;audio de la piste emplacement (sa chaîne, ses courbes, son gain et sa position sont conservés), le mixage est rendu avec la queue, puis le son suivant prend sa place. Sortie : un fichier par son dans le dossier choisi.</li>\n<li><code>edit_session</code> : actions scriptées (ajouter / remplacer / supprimer une piste, poser une chaîne d&#39;effets ou un workflow, régler le master, la queue), sauvegarde et rendu dans le même appel.</li>\n</ul>\n<p>Exemple (Windows ; sous Linux <code>runtime/python/bin/python</code>, non exécuté par l&#39;auteur) :</p>\n<div class=\"code-block\"><div class=\"code-toolbar\"><span>powershell</span><button type=\"button\" data-copy-code>Copier</button></div><pre><code class=\"language-powershell\"><span class=\"code-line\" id=\"L1\" data-line=\"1\">.\\runtime\\python\\Scripts\\python.exe app\\tool.py invoke batch_session --params &quot;{\\&quot;session\\&quot;: \\&quot;D:/x/data/sessions/modele\\&quot;, \\&quot;inputs\\&quot;: [\\&quot;D:/sons/a.wav\\&quot;, \\&quot;D:/sons/b.wav\\&quot;], \\&quot;slot\\&quot;: {\\&quot;track\\&quot;: \\&quot;Voice\\&quot;}, \\&quot;output_dir\\&quot;: \\&quot;D:/rendus\\&quot;, \\&quot;suffix\\&quot;: \\&quot;_mix\\&quot;}&quot;</span></code></pre></div><p>Les chemins d&#39;entrée doivent être absolus. Détails et liste des actions : <code>app/README.md</code>.</p>\n<h2 id=\"voix-presets-et-annotations\">Voix : presets et annotations<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/voix-presets-et-annotations\" aria-label=\"Lien vers Voix : presets et annotations\">#</a></h2><p>Sauvegarder un preset après une génération conserve moteur, modèle et tous les paramètres (référence vocale incluse, avec empreinte) : la même voix est régénérée avec un nouveau texte. Qwen3-TTS (modèle 1.7B CustomVoice) accepte <code>[tone: chuchoté]</code> et <code>[pause: 500ms]</code> dans le texte. L&#39;opération <code>prepare_tts_text</code> (heuristique ou assistant Qwen3-1.7B) prépare ces annotations, ou des tours de dialogue pour Fish Speech ; une IA pilotant l&#39;outil par MCP peut le faire elle-même.</p>\n<h2 id=\"emplacements\">Emplacements<a class=\"heading-anchor\" href=\"#/fr/guide-lisez-moi/emplacements\" aria-label=\"Lien vers Emplacements\">#</a></h2><ul>\n<li><code>runtime/python</code> : Python privé de l&#39;application ; <code>runtime/engines</code> : environnements moteurs ; <code>runtime/sources</code> : sources Fish Speech et ACE-Step épinglées.</li>\n</ul>\n",
@@ -2267,6 +3224,33 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "cytools-audiostudio",
+          "start": 22,
+          "end": 482
+        },
+        {
+          "anchor": "demarrer",
+          "start": 494,
+          "end": 8230
+        },
+        {
+          "anchor": "traitement-par-lots-d-une-session-cli-mcp-sans-interface",
+          "start": 8295,
+          "end": 9435
+        },
+        {
+          "anchor": "voix-presets-et-annotations",
+          "start": 9468,
+          "end": 9939
+        },
+        {
+          "anchor": "emplacements",
+          "start": 9955,
+          "end": 10107
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2300,6 +3284,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "workflow",
+          "start": 247,
+          "end": 679
+        },
+        {
+          "anchor": "requirements",
+          "start": 708,
+          "end": 1157
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2318,15 +3314,22 @@
       "section": "Guide",
       "order": 5,
       "parent": "overview",
-      "sourceRevision": "0c2fda8725a2a3ee",
+      "previous": "overview#getting-started",
+      "next": "guide-lisez-moi#demarrer",
+      "sourceRevision": "487e0f2bd4709cb7",
       "locale": "fr",
-      "html": "<h2 id=\"start\">Démarrer l’application<a class=\"heading-anchor\" href=\"#/fr/installation/start\" aria-label=\"Lien vers Démarrer l’application\">#</a></h2><p>Ouvrez <code>CyTools_AudioStudio.exe</code> sous Windows. Si l’environnement privé manque, suivez <a href=\"#/fr/guide-readme\">Fonctions et installation</a>. Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable.</p>\n<h2 id=\"models\">Moteurs et modèles<a class=\"heading-anchor\" href=\"#/fr/installation/models\" aria-label=\"Lien vers Moteurs et modèles\">#</a></h2><p>L’audio procédural et les moteurs installés ont des besoins différents. La génération neuronale s’exécute dans des environnements propres à chaque moteur. La prise en charge des plugins dépend du format et des composants hôtes installés ; VST2 et ASIO ne sont pas fournis.</p>\n<p>Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération.</p>\n<h2 id=\"storage\">Stockage<a class=\"heading-anchor\" href=\"#/fr/installation/storage\" aria-label=\"Lien vers Stockage\">#</a></h2><p>Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants.</p>\n<h2 id=\"shared-models\">Modèles partagés avec CyModelHub<a class=\"heading-anchor\" href=\"#/fr/installation/shared-models\" aria-label=\"Lien vers Modèles partagés avec CyModelHub\">#</a></h2><p>Installez <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> séparément pour partager\nles modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles\npersistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son\nemplacement actuel. Ouvrez <strong>Options → Modèles partagés</strong> pour consulter la dernière\nsynchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants\nrestent utilisables si le Hub est indisponible.</p>\n<p>Dans la CLI ou via MCP, utilisez <code>model_hub_sync_status</code> pour consulter le résultat,\n<code>model_hub_sync</code> pour actualiser et <code>model_hub_check</code> pour vérifier la disponibilité\net l’intégrité d’un modèle.</p>\n",
-      "text": "Démarrer l’application # Ouvrez CyTools_AudioStudio.exe sous Windows. Si l’environnement privé manque, suivez Fonctions et installation . Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable. Moteurs et modèles # L’audio procédural et les moteurs installés ont des besoins différents. La génération neuronale s’exécute dans des environnements propres à chaque moteur. La prise en charge des plugins dépend du format et des composants hôtes installés ; VST2 et ASIO ne sont pas fournis. Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération. Stockage # Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants. Modèles partagés avec CyModelHub # Installez CyModelHub séparément pour partager les modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles persistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son emplacement actuel. Ouvrez Options → Modèles partagés pour consulter la dernière synchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants restent utilisables si le Hub est indisponible. Dans la CLI ou via MCP, utilisez model_hub_sync_status pour consulter le résultat, model_hub_sync pour actualiser et model_hub_check pour vérifier la disponibilité et l’intégrité d’un modèle.",
+      "html": "<h2 id=\"start\">Démarrer l’application<a class=\"heading-anchor\" href=\"#/fr/installation/start\" aria-label=\"Lien vers Démarrer l’application\">#</a></h2><p>Ouvrez <code>CyTools_AudioStudio.exe</code> sous Windows. Si l’environnement privé manque, suivez <a href=\"#/fr/guide-readme\">Fonctions et installation</a>. Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable.</p>\n<h3 id=\"cyinstaller-releases\">Installer et mettre à jour avec CyInstaller<a class=\"heading-anchor\" href=\"#/fr/installation/cyinstaller-releases\" aria-label=\"Lien vers Installer et mettre à jour avec CyInstaller\">#</a></h3><p>Les installateurs Windows et Linux .run/.deb sont disponibles via <a href=\"https://github.com/MrMybal/CyTools_AudioStudio/releases/latest\" target=\"_blank\" rel=\"noopener noreferrer\">les releases GitHub</a>. Le ZIP portable complet contient son moteur de mise à jour et fonctionne dans un dossier accessible en écriture. Ouvrez <strong>Mises à jour</strong> pour utiliser CyInstaller dans cette copie. Le moteur vérifie les téléchargements GitHub en HTTPS avec SHA-256. Le paquet Debian passe par APT et stocke les données de travail dans le dossier XDG de l’utilisateur. Pour le premier passage à CyInstaller, utilisez un dossier distinct et conservez une sauvegarde externe des données.</p>\n<h2 id=\"models\">Moteurs et modèles<a class=\"heading-anchor\" href=\"#/fr/installation/models\" aria-label=\"Lien vers Moteurs et modèles\">#</a></h2><p>L’audio procédural et les moteurs installés ont des besoins différents. La génération neuronale s’exécute dans des environnements propres à chaque moteur. La prise en charge des plugins dépend du format et des composants hôtes installés ; VST2 et ASIO ne sont pas fournis.</p>\n<p>Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération.</p>\n<h2 id=\"storage\">Stockage<a class=\"heading-anchor\" href=\"#/fr/installation/storage\" aria-label=\"Lien vers Stockage\">#</a></h2><p>Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants.</p>\n<h2 id=\"shared-models\">Modèles partagés avec CyModelHub<a class=\"heading-anchor\" href=\"#/fr/installation/shared-models\" aria-label=\"Lien vers Modèles partagés avec CyModelHub\">#</a></h2><p>Installez <a href=\"https://github.com/MrMybal/CyModelHub\" target=\"_blank\" rel=\"noopener noreferrer\">CyModelHub</a> séparément pour partager\nles modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles\npersistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son\nemplacement actuel. Ouvrez <strong>Options → Modèles partagés</strong> pour consulter la dernière\nsynchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants\nrestent utilisables si le Hub est indisponible.</p>\n<p>Dans la CLI ou via MCP, utilisez <code>model_hub_sync_status</code> pour consulter le résultat,\n<code>model_hub_sync</code> pour actualiser et <code>model_hub_check</code> pour vérifier la disponibilité\net l’intégrité d’un modèle.</p>\n",
+      "text": "Démarrer l’application # Ouvrez CyTools_AudioStudio.exe sous Windows. Si l’environnement privé manque, suivez Fonctions et installation . Les lanceurs et besoins des moteurs varient selon l’application ; un dossier de sources copié n’est pas nécessairement une installation portable. Installer et mettre à jour avec CyInstaller # Les installateurs Windows et Linux .run/.deb sont disponibles via les releases GitHub . Le ZIP portable complet contient son moteur de mise à jour et fonctionne dans un dossier accessible en écriture. Ouvrez Mises à jour pour utiliser CyInstaller dans cette copie. Le moteur vérifie les téléchargements GitHub en HTTPS avec SHA-256. Le paquet Debian passe par APT et stocke les données de travail dans le dossier XDG de l’utilisateur. Pour le premier passage à CyInstaller, utilisez un dossier distinct et conservez une sauvegarde externe des données. Moteurs et modèles # L’audio procédural et les moteurs installés ont des besoins différents. La génération neuronale s’exécute dans des environnements propres à chaque moteur. La prise en charge des plugins dépend du format et des composants hôtes installés ; VST2 et ASIO ne sont pas fournis. Lisez la licence et la source affichées pour chaque composant avant téléchargement. Si l’accès est restreint, ouvrez la page officielle du modèle, obtenez l’accès avec votre compte et connectez-vous localement. Ne collez pas vos identifiants dans les réglages de génération. Stockage # Séparez les données et les poids des modèles des fichiers de l’application. Vérifiez le dossier d’installation et l’espace disque avant un téléchargement volumineux. Modifier le cache de téléchargement ne déplace pas les modèles existants. Modèles partagés avec CyModelHub # Installez CyModelHub séparément pour partager les modèles sur cet ordinateur. Au démarrage, l’application enregistre les modèles persistants qu’elle détecte. Un modèle compatible et vérifié peut être utilisé à son emplacement actuel. Ouvrez Options → Modèles partagés pour consulter la dernière synchronisation, voir les erreurs ou actualiser le catalogue. Les modèles existants restent utilisables si le Hub est indisponible. Dans la CLI ou via MCP, utilisez model_hub_sync_status pour consulter le résultat, model_hub_sync pour actualiser et model_hub_check pour vérifier la disponibilité et l’intégrité d’un modèle.",
       "headings": [
         {
           "id": "start",
           "text": "Démarrer l’application",
           "level": 2
+        },
+        {
+          "id": "cyinstaller-releases",
+          "text": "Installer et mettre à jour avec CyInstaller",
+          "level": 3
         },
         {
           "id": "models",
@@ -2345,15 +3348,43 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "start",
+          "start": 25,
+          "end": 283
+        },
+        {
+          "anchor": "cyinstaller-releases",
+          "start": 330,
+          "end": 881
+        },
+        {
+          "anchor": "models",
+          "start": 903,
+          "end": 1450
+        },
+        {
+          "anchor": "storage",
+          "start": 1462,
+          "end": 1701
+        },
+        {
+          "anchor": "shared-models",
+          "start": 1737,
+          "end": 2355
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
       "links": [
         "#/fr/guide-readme",
+        "https://github.com/MrMybal/CyTools_AudioStudio/releases/latest",
         "https://github.com/MrMybal/CyModelHub"
       ],
       "kind": "guide",
-      "revision": "d98f60080b6b"
+      "revision": "8e91a42684a0"
     },
     {
       "id": "licenses",
@@ -2379,6 +3410,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "application",
+          "start": 31,
+          "end": 243
+        },
+        {
+          "anchor": "models",
+          "start": 274,
+          "end": 545
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -2416,6 +3459,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 119,
+          "end": 182
+        },
+        {
+          "anchor": "returns",
+          "start": 193,
+          "end": 313
+        },
+        {
+          "anchor": "behaviour",
+          "start": 338,
+          "end": 531
+        }
       ],
       "languages": [
         "powershell"
@@ -2457,6 +3517,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 120,
+          "end": 1129
+        },
+        {
+          "anchor": "returns",
+          "start": 1140,
+          "end": 1324
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1349,
+          "end": 1542
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2496,6 +3573,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 315,
+          "end": 1203
+        },
+        {
+          "anchor": "returns",
+          "start": 1214,
+          "end": 1431
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1456,
+          "end": 1649
+        }
       ],
       "languages": [
         "powershell"
@@ -2537,6 +3631,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 109,
+          "end": 830
+        },
+        {
+          "anchor": "returns",
+          "start": 841,
+          "end": 1170
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1195,
+          "end": 1388
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2576,6 +3687,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 62,
+          "end": 144
+        },
+        {
+          "anchor": "returns",
+          "start": 155,
+          "end": 229
+        },
+        {
+          "anchor": "behaviour",
+          "start": 254,
+          "end": 450
+        }
       ],
       "languages": [
         "powershell"
@@ -2617,6 +3745,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 99,
+          "end": 274
+        },
+        {
+          "anchor": "returns",
+          "start": 285,
+          "end": 405
+        },
+        {
+          "anchor": "behaviour",
+          "start": 430,
+          "end": 625
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2656,6 +3801,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 131,
+          "end": 330
+        },
+        {
+          "anchor": "returns",
+          "start": 341,
+          "end": 461
+        },
+        {
+          "anchor": "behaviour",
+          "start": 486,
+          "end": 682
+        }
       ],
       "languages": [
         "powershell"
@@ -2697,6 +3859,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 268,
+          "end": 1313
+        },
+        {
+          "anchor": "returns",
+          "start": 1324,
+          "end": 1526
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1551,
+          "end": 1743
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2736,6 +3915,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 111,
+          "end": 231
+        },
+        {
+          "anchor": "returns",
+          "start": 242,
+          "end": 362
+        },
+        {
+          "anchor": "behaviour",
+          "start": 387,
+          "end": 577
+        }
       ],
       "languages": [
         "powershell"
@@ -2777,6 +3973,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 158,
+          "end": 2325
+        },
+        {
+          "anchor": "returns",
+          "start": 2336,
+          "end": 2854
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2879,
+          "end": 3066
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2816,6 +4029,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 237,
+          "end": 1449
+        },
+        {
+          "anchor": "returns",
+          "start": 1460,
+          "end": 1842
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1867,
+          "end": 2070
+        }
       ],
       "languages": [
         "powershell"
@@ -2857,6 +4087,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 187,
+          "end": 520
+        },
+        {
+          "anchor": "returns",
+          "start": 531,
+          "end": 1164
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1189,
+          "end": 1383
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2896,6 +4143,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 42,
+          "end": 116
+        },
+        {
+          "anchor": "returns",
+          "start": 127,
+          "end": 247
+        },
+        {
+          "anchor": "behaviour",
+          "start": 272,
+          "end": 461
+        }
       ],
       "languages": [
         "powershell"
@@ -2937,6 +4201,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 162,
+          "end": 331
+        },
+        {
+          "anchor": "returns",
+          "start": 342,
+          "end": 462
+        },
+        {
+          "anchor": "behaviour",
+          "start": 487,
+          "end": 672
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -2976,6 +4257,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 210,
+          "end": 530
+        },
+        {
+          "anchor": "returns",
+          "start": 541,
+          "end": 673
+        },
+        {
+          "anchor": "behaviour",
+          "start": 698,
+          "end": 882
+        }
       ],
       "languages": [
         "powershell"
@@ -3017,6 +4315,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 212,
+          "end": 332
+        },
+        {
+          "anchor": "returns",
+          "start": 343,
+          "end": 463
+        },
+        {
+          "anchor": "behaviour",
+          "start": 488,
+          "end": 677
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3056,6 +4371,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 113,
+          "end": 258
+        },
+        {
+          "anchor": "returns",
+          "start": 269,
+          "end": 389
+        },
+        {
+          "anchor": "behaviour",
+          "start": 414,
+          "end": 602
+        }
       ],
       "languages": [
         "powershell"
@@ -3097,6 +4429,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 91,
+          "end": 211
+        },
+        {
+          "anchor": "returns",
+          "start": 222,
+          "end": 342
+        },
+        {
+          "anchor": "behaviour",
+          "start": 367,
+          "end": 556
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3136,6 +4485,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 108,
+          "end": 256
+        },
+        {
+          "anchor": "returns",
+          "start": 267,
+          "end": 387
+        },
+        {
+          "anchor": "behaviour",
+          "start": 412,
+          "end": 603
+        }
       ],
       "languages": [
         "powershell"
@@ -3177,6 +4543,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 50,
+          "end": 170
+        },
+        {
+          "anchor": "returns",
+          "start": 181,
+          "end": 301
+        },
+        {
+          "anchor": "behaviour",
+          "start": 326,
+          "end": 521
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3216,6 +4599,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 180,
+          "end": 451
+        },
+        {
+          "anchor": "returns",
+          "start": 462,
+          "end": 582
+        },
+        {
+          "anchor": "behaviour",
+          "start": 607,
+          "end": 795
+        }
       ],
       "languages": [
         "powershell"
@@ -3257,6 +4657,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 56,
+          "end": 176
+        },
+        {
+          "anchor": "returns",
+          "start": 187,
+          "end": 307
+        },
+        {
+          "anchor": "behaviour",
+          "start": 332,
+          "end": 523
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3296,6 +4713,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 216,
+          "end": 1152
+        },
+        {
+          "anchor": "returns",
+          "start": 1163,
+          "end": 1492
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1517,
+          "end": 1705
+        }
       ],
       "languages": [
         "powershell"
@@ -3337,6 +4771,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 478,
+          "end": 1178
+        },
+        {
+          "anchor": "returns",
+          "start": 1189,
+          "end": 1833
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1858,
+          "end": 2054
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3376,6 +4827,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 111,
+          "end": 522
+        },
+        {
+          "anchor": "returns",
+          "start": 533,
+          "end": 653
+        },
+        {
+          "anchor": "behaviour",
+          "start": 678,
+          "end": 876
+        }
       ],
       "languages": [
         "powershell"
@@ -3417,6 +4885,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 295,
+          "end": 1537
+        },
+        {
+          "anchor": "returns",
+          "start": 1548,
+          "end": 1877
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1902,
+          "end": 2095
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3456,6 +4941,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 50,
+          "end": 119
+        },
+        {
+          "anchor": "returns",
+          "start": 130,
+          "end": 250
+        },
+        {
+          "anchor": "behaviour",
+          "start": 275,
+          "end": 464
+        }
       ],
       "languages": [
         "powershell"
@@ -3497,6 +4999,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 74,
+          "end": 194
+        },
+        {
+          "anchor": "returns",
+          "start": 205,
+          "end": 325
+        },
+        {
+          "anchor": "behaviour",
+          "start": 350,
+          "end": 542
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3536,6 +5055,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 160,
+          "end": 1795
+        },
+        {
+          "anchor": "returns",
+          "start": 1806,
+          "end": 2324
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2349,
+          "end": 2533
+        }
       ],
       "languages": [
         "powershell"
@@ -3577,6 +5113,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 66,
+          "end": 137
+        },
+        {
+          "anchor": "returns",
+          "start": 148,
+          "end": 268
+        },
+        {
+          "anchor": "behaviour",
+          "start": 293,
+          "end": 485
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3616,6 +5169,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 182,
+          "end": 891
+        },
+        {
+          "anchor": "returns",
+          "start": 902,
+          "end": 1231
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1256,
+          "end": 1450
+        }
       ],
       "languages": [
         "powershell"
@@ -3657,6 +5227,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 120,
+          "end": 2051
+        },
+        {
+          "anchor": "returns",
+          "start": 2062,
+          "end": 2580
+        },
+        {
+          "anchor": "behaviour",
+          "start": 2605,
+          "end": 2791
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3696,6 +5283,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 130,
+          "end": 307
+        },
+        {
+          "anchor": "returns",
+          "start": 318,
+          "end": 438
+        },
+        {
+          "anchor": "behaviour",
+          "start": 463,
+          "end": 652
+        }
       ],
       "languages": [
         "powershell"
@@ -3737,6 +5341,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 99,
+          "end": 593
+        },
+        {
+          "anchor": "returns",
+          "start": 604,
+          "end": 770
+        },
+        {
+          "anchor": "behaviour",
+          "start": 795,
+          "end": 989
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3776,6 +5397,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 94,
+          "end": 409
+        },
+        {
+          "anchor": "returns",
+          "start": 420,
+          "end": 545
+        },
+        {
+          "anchor": "behaviour",
+          "start": 570,
+          "end": 760
+        }
       ],
       "languages": [
         "powershell"
@@ -3817,6 +5455,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 205,
+          "end": 421
+        },
+        {
+          "anchor": "returns",
+          "start": 432,
+          "end": 617
+        },
+        {
+          "anchor": "behaviour",
+          "start": 642,
+          "end": 834
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3856,6 +5511,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 41,
+          "end": 270
+        },
+        {
+          "anchor": "returns",
+          "start": 281,
+          "end": 538
+        },
+        {
+          "anchor": "behaviour",
+          "start": 563,
+          "end": 752
+        }
       ],
       "languages": [
         "powershell"
@@ -3897,6 +5569,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 174,
+          "end": 315
+        },
+        {
+          "anchor": "returns",
+          "start": 326,
+          "end": 446
+        },
+        {
+          "anchor": "behaviour",
+          "start": 471,
+          "end": 664
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -3936,6 +5625,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 87,
+          "end": 158
+        },
+        {
+          "anchor": "returns",
+          "start": 169,
+          "end": 289
+        },
+        {
+          "anchor": "behaviour",
+          "start": 314,
+          "end": 506
+        }
       ],
       "languages": [
         "powershell"
@@ -3977,6 +5683,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 205,
+          "end": 1021
+        },
+        {
+          "anchor": "returns",
+          "start": 1032,
+          "end": 1665
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1690,
+          "end": 1882
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -4016,6 +5739,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 120,
+          "end": 1004
+        },
+        {
+          "anchor": "returns",
+          "start": 1015,
+          "end": 1648
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1673,
+          "end": 1855
+        }
       ],
       "languages": [
         "powershell"
@@ -4057,6 +5797,23 @@
       "anchors": [
         "L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 373,
+          "end": 2424
+        },
+        {
+          "anchor": "returns",
+          "start": 2435,
+          "end": 3068
+        },
+        {
+          "anchor": "behaviour",
+          "start": 3093,
+          "end": 3281
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -4096,6 +5853,23 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "contract",
+          "start": 141,
+          "end": 1210
+        },
+        {
+          "anchor": "returns",
+          "start": 1221,
+          "end": 1417
+        },
+        {
+          "anchor": "behaviour",
+          "start": 1442,
+          "end": 1627
+        }
       ],
       "languages": [
         "powershell"
@@ -4156,6 +5930,38 @@
         "code-2-L1",
         "code-3-L1"
       ],
+      "searchSections": [
+        {
+          "anchor": "cli",
+          "start": 20,
+          "end": 366
+        },
+        {
+          "anchor": "mcp",
+          "start": 373,
+          "end": 589
+        },
+        {
+          "anchor": "task-files",
+          "start": 612,
+          "end": 848
+        },
+        {
+          "anchor": "operations",
+          "start": 862,
+          "end": 1480
+        },
+        {
+          "anchor": "native-communication",
+          "start": 1504,
+          "end": 2613
+        },
+        {
+          "anchor": "local-mcp-access",
+          "start": 2632,
+          "end": 4510
+        }
+      ],
       "languages": [
         "powershell"
       ],
@@ -4215,10 +6021,12 @@
       "description": "Montez de l’audio multipiste, appliquez des effets et des plugins compatibles, puis rendez vos sessions. Des espaces dédiés permettent aussi de générer des effets sonores, de la musique et des voix avec les moteurs installés.",
       "section": "Guide",
       "order": 0,
-      "sourceRevision": "842a4c0b85beb873",
+      "previous": "",
+      "next": "installation#start",
+      "sourceRevision": "cc2c400dcc8ee629",
       "locale": "fr",
-      "html": "<p>Montez de l’audio multipiste, appliquez des effets et des plugins compatibles, puis rendez vos sessions. Des espaces dédiés permettent aussi de générer des effets sonores, de la musique et des voix avec les moteurs installés.</p>\n<h2 id=\"getting-started\">Premiers pas<a class=\"heading-anchor\" href=\"#/fr/overview/getting-started\" aria-label=\"Lien vers Premiers pas\">#</a></h2><ol>\n<li>Ouvrez l’éditeur et importez de l’audio, ou choisissez un espace de génération de sons, de musique ou de voix.</li>\n<li>Réglez les paramètres de traitement ou de génération. Installez uniquement le moteur et le modèle nécessaires à l’opération choisie.</li>\n<li>Préécoutez le résultat, puis rendez-le ou exportez-le. Conservez les queues d’effets lors du rendu d’une session et utilisez les workflows ou préréglages vocaux pour répéter un traitement.</li>\n</ol>\n<p><a href=\"#/fr/guide-lisez-moi\">Lire le guide d’utilisation</a>.</p>\n<h2 id=\"topics\">Choisir une rubrique<a class=\"heading-anchor\" href=\"#/fr/overview/topics\" aria-label=\"Lien vers Choisir une rubrique\">#</a></h2><ul>\n<li><a href=\"#/fr/installation\">Installation et modèles</a></li>\n<li><a href=\"#/fr/settings\">Réglages et configurations enregistrées</a></li>\n<li><a href=\"#/fr/troubleshooting\">Résoudre un problème</a></li>\n<li><a href=\"#/fr/operations\">Automatisation et API</a></li>\n</ul>\n",
-      "text": "Montez de l’audio multipiste, appliquez des effets et des plugins compatibles, puis rendez vos sessions. Des espaces dédiés permettent aussi de générer des effets sonores, de la musique et des voix avec les moteurs installés. Premiers pas # Ouvrez l’éditeur et importez de l’audio, ou choisissez un espace de génération de sons, de musique ou de voix. Réglez les paramètres de traitement ou de génération. Installez uniquement le moteur et le modèle nécessaires à l’opération choisie. Préécoutez le résultat, puis rendez-le ou exportez-le. Conservez les queues d’effets lors du rendu d’une session et utilisez les workflows ou préréglages vocaux pour répéter un traitement. Lire le guide d’utilisation . Choisir une rubrique # Installation et modèles Réglages et configurations enregistrées Résoudre un problème Automatisation et API",
+      "html": "<p>Montez de l’audio multipiste, appliquez des effets et des plugins compatibles, puis rendez vos sessions. Des espaces dédiés permettent aussi de générer des effets sonores, de la musique et des voix avec les moteurs installés.</p>\n<h2 id=\"getting-started\">Premiers pas<a class=\"heading-anchor\" href=\"#/fr/overview/getting-started\" aria-label=\"Lien vers Premiers pas\">#</a></h2><p>Suivez ce parcours avec un exemple court ou jetable avant de lancer un traitement important.</p>\n<ol class=\"content-steps\" role=\"list\"><li><strong class=\"step-title\">Choisir un espace de travail</strong><p>Ouvrez l’éditeur et importez de l’audio, ou choisissez un espace de génération de sons, de musique ou de voix.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>L’éditeur affiche votre audio ou l’espace de génération affiche son formulaire.</p>\n</div></li><li><strong class=\"step-title\">Configurer le traitement</strong><p>Réglez les paramètres de traitement ou de génération. Installez uniquement le moteur et le modèle nécessaires à l’opération choisie.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>L’effet, le workflow ou le modèle choisi est visible avant l’exécution.</p>\n</div><details class=\"step-troubleshooting\"><summary>Si cette étape échoue</summary><div><p>Consultez <strong>Installation</strong> si le générateur choisi nécessite un modèle.</p>\n</div></details></li><li><strong class=\"step-title\">Écouter et exporter</strong><p>Préécoutez le résultat, puis rendez-le ou exportez-le. Conservez les queues d’effets lors du rendu d’une session et utilisez les workflows ou préréglages vocaux pour répéter un traitement.</p>\n<div class=\"step-result\"><strong>Résultat attendu</strong><p>Le fichier rendu peut être contrôlé en dehors de la session.</p>\n</div></li></ol><figure class=\"diagram\"><svg role=\"img\" aria-label=\"Premier parcours\" aria-describedby=\"diagram-description-overview-0\" viewBox=\"0 0 800 100\" width=\"800\" height=\"100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><marker id=\"arrow-overview-0\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0 10 5 0 10Z\" style=\"fill:var(--accent,#278169);stroke:none\"/></marker></defs><path d=\"M210 31L285 31\" marker-end=\"url(#arrow-overview-0)\"/><path d=\"M495 31L570 31\" marker-end=\"url(#arrow-overview-0)\"/><rect x=\"0\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"105\" y=\"27\">Choisir un espace de</tspan><tspan x=\"105\" y=\"43\">travail</tspan></text><rect x=\"285\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"390\" y=\"35\">Configurer le traitement</tspan></text><rect x=\"570\" y=\"0\" width=\"210\" height=\"62\" rx=\"8\"/><text text-anchor=\"middle\" font-weight=\"600\"><tspan x=\"675\" y=\"35\">Écouter et exporter</tspan></text></svg><figcaption>Premier parcours</figcaption><details class=\"diagram-description\" id=\"diagram-description-overview-0\"><summary>Lire l’explication du schéma</summary><p>Visualisez les étapes qui précèdent le premier résultat.</p><p>Éléments: Choisir un espace de travail · Configurer le traitement · Écouter et exporter</p><ol><li>Choisir un espace de travail → Configurer le traitement</li><li>Configurer le traitement → Écouter et exporter</li></ol></details></figure><p><a href=\"#/fr/guide-lisez-moi\">Lire le guide d’utilisation</a>.</p>\n<h2 id=\"topics\">Choisir une rubrique<a class=\"heading-anchor\" href=\"#/fr/overview/topics\" aria-label=\"Lien vers Choisir une rubrique\">#</a></h2><ul>\n<li><a href=\"#/fr/installation\">Installation et modèles</a></li>\n<li><a href=\"#/fr/settings\">Réglages et configurations enregistrées</a></li>\n<li><a href=\"#/fr/troubleshooting\">Résoudre un problème</a></li>\n<li><a href=\"#/fr/operations\">Automatisation et API</a></li>\n</ul>\n",
+      "text": "Montez de l’audio multipiste, appliquez des effets et des plugins compatibles, puis rendez vos sessions. Des espaces dédiés permettent aussi de générer des effets sonores, de la musique et des voix avec les moteurs installés. Premiers pas # Suivez ce parcours avec un exemple court ou jetable avant de lancer un traitement important. Choisir un espace de travail Ouvrez l’éditeur et importez de l’audio, ou choisissez un espace de génération de sons, de musique ou de voix. Résultat attendu L’éditeur affiche votre audio ou l’espace de génération affiche son formulaire. Configurer le traitement Réglez les paramètres de traitement ou de génération. Installez uniquement le moteur et le modèle nécessaires à l’opération choisie. Résultat attendu L’effet, le workflow ou le modèle choisi est visible avant l’exécution. Si cette étape échoue Consultez Installation si le générateur choisi nécessite un modèle. Écouter et exporter Préécoutez le résultat, puis rendez-le ou exportez-le. Conservez les queues d’effets lors du rendu d’une session et utilisez les workflows ou préréglages vocaux pour répéter un traitement. Résultat attendu Le fichier rendu peut être contrôlé en dehors de la session. Choisir un espace de travail Configurer le traitement Écouter et exporter Premier parcours Lire l’explication du schéma Visualisez les étapes qui précèdent le premier résultat. Éléments: Choisir un espace de travail · Configurer le traitement · Écouter et exporter Choisir un espace de travail → Configurer le traitement Configurer le traitement → Écouter et exporter Lire le guide d’utilisation . Choisir une rubrique # Installation et modèles Réglages et configurations enregistrées Résoudre un problème Automatisation et API",
       "headings": [
         {
           "id": "getting-started",
@@ -4232,6 +6040,18 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "getting-started",
+          "start": 241,
+          "end": 1592
+        },
+        {
+          "anchor": "topics",
+          "start": 1616,
+          "end": 1722
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -4243,7 +6063,7 @@
         "#/fr/operations"
       ],
       "kind": "guide",
-      "revision": "7e652576e8cb"
+      "revision": "be45ef63588f"
     },
     {
       "id": "screenshots",
@@ -4265,7 +6085,7 @@
         "assets/52e713af79f1a137.png"
       ],
       "links": [],
-      "kind": "media",
+      "kind": "guide",
       "revision": "128c2e5477e6"
     },
     {
@@ -4297,6 +6117,23 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "appearance",
+          "start": 12,
+          "end": 231
+        },
+        {
+          "anchor": "configurations",
+          "start": 257,
+          "end": 723
+        },
+        {
+          "anchor": "help",
+          "start": 744,
+          "end": 971
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
@@ -4311,11 +6148,18 @@
       "section": "Guide",
       "order": 70,
       "parent": "overview",
-      "sourceRevision": "098183211ad5bb4f",
+      "previous": "guide-lisez-moi",
+      "next": "",
+      "sourceRevision": "aaf2a8970ee4e918",
       "locale": "fr",
-      "html": "<h2 id=\"installation\">Un modèle ou un moteur est indisponible<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/installation\" aria-label=\"Lien vers Un modèle ou un moteur est indisponible\">#</a></h2><p>Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer.</p>\n<h2 id=\"jobs\">Un traitement échoue ou dure trop longtemps<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/jobs\" aria-label=\"Lien vers Un traitement échoue ou dure trop longtemps\">#</a></h2><p>Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers.</p>\n<h2 id=\"outputs\">Conserver la sortie<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/outputs\" aria-label=\"Lien vers Conserver la sortie\">#</a></h2><p>Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.</p>\n",
-      "text": "Un modèle ou un moteur est indisponible # Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer. Un traitement échoue ou dure trop longtemps # Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers. Conserver la sortie # Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.",
+      "html": "<h2 id=\"first-check\">Le rendu audio diffère de l’aperçu<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/first-check\" aria-label=\"Lien vers Le rendu audio diffère de l’aperçu\">#</a></h2><p>Vérifiez la sélection, les effets actifs sur la piste et les effets du master. Si la sélection contient une réverbération ou un délai, contrôlez la fin du rendu pour confirmer que la queue de l’effet est présente.</p>\n<h2 id=\"installation\">Un modèle ou un moteur est indisponible<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/installation\" aria-label=\"Lien vers Un modèle ou un moteur est indisponible\">#</a></h2><p>Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer.</p>\n<h2 id=\"jobs\">Un traitement échoue ou dure trop longtemps<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/jobs\" aria-label=\"Lien vers Un traitement échoue ou dure trop longtemps\">#</a></h2><p>Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers.</p>\n<h2 id=\"outputs\">Conserver la sortie<a class=\"heading-anchor\" href=\"#/fr/troubleshooting/outputs\" aria-label=\"Lien vers Conserver la sortie\">#</a></h2><p>Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.</p>\n",
+      "text": "Le rendu audio diffère de l’aperçu # Vérifiez la sélection, les effets actifs sur la piste et les effets du master. Si la sélection contient une réverbération ou un délai, contrôlez la fin du rendu pour confirmer que la queue de l’effet est présente. Un modèle ou un moteur est indisponible # Vérifiez l’état d’installation du moteur sélectionné, pas seulement l’existence d’un dossier. Terminez les téléchargements manquants, contrôlez le format du modèle et ses besoins matériels. Pour un modèle restreint, obtenez l’accès sur le site officiel avant de réessayer. Un traitement échoue ou dure trop longtemps # Ouvrez le journal de l’application et lisez la dernière erreur. Sélectionnez et copiez les lignes utiles, ou copiez le journal complet pour signaler un problème. Vérifiez les sources, l’espace disque et la RAM/VRAM. Annulez un traitement depuis l’application et laissez son processus s’arrêter avant de modifier ou retirer ses fichiers. Conserver la sortie # Ouvrez ou exportez le résultat avant de terminer une tâche IA. Ses fichiers temporaires peuvent être nettoyés à sa fin. Conservez les sorties utiles dans une destination séparée ; le dossier privé d’un traitement n’est pas un stockage permanent de projet.",
       "headings": [
+        {
+          "id": "first-check",
+          "text": "Le rendu audio diffère de l’aperçu",
+          "level": 2
+        },
         {
           "id": "installation",
           "text": "Un modèle ou un moteur est indisponible",
@@ -4333,12 +6177,34 @@
         }
       ],
       "anchors": [],
+      "searchSections": [
+        {
+          "anchor": "first-check",
+          "start": 37,
+          "end": 250
+        },
+        {
+          "anchor": "installation",
+          "start": 293,
+          "end": 565
+        },
+        {
+          "anchor": "jobs",
+          "start": 612,
+          "end": 948
+        },
+        {
+          "anchor": "outputs",
+          "start": 971,
+          "end": 1226
+        }
+      ],
       "languages": [],
       "code": "",
       "assets": [],
       "links": [],
       "kind": "guide",
-      "revision": "b8429b595585"
+      "revision": "aa40af929e66"
     },
     {
       "id": "python-create-runtime-create-runtime",
@@ -4365,6 +6231,18 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "signature",
+          "start": 138,
+          "end": 190
+        },
+        {
+          "anchor": "returns",
+          "start": 201,
+          "end": 277
+        }
       ],
       "languages": [
         "python"
@@ -4399,6 +6277,18 @@
       ],
       "anchors": [
         "L1"
+      ],
+      "searchSections": [
+        {
+          "anchor": "signature",
+          "start": 166,
+          "end": 220
+        },
+        {
+          "anchor": "returns",
+          "start": 230,
+          "end": 316
+        }
       ],
       "languages": [
         "python"

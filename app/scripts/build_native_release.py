@@ -59,7 +59,7 @@ print(json.dumps({'python':'.'.join(map(str,sys.version_info[:2])),'site':str(si
   for requirement in d['requires']:
    r=Requirement(requirement)
    if not r.marker or r.marker.evaluate(context):pending.append(canonicalize_name(r.name))
- if selected['cytools-core']['version']!='0.14.1':raise RuntimeError('Native Core 0.14.1 required')
+ if selected['cytools-core']['version']!='0.14.2':raise RuntimeError('Native Core 0.14.2 required')
  return raw,selected
 
 def main():
@@ -137,8 +137,8 @@ def main():
   with zipfile.ZipFile(uv) as z:
    matches=[m for m in z.namelist() if Path(m).name=='uv.exe'];assert len(matches)==1
    target=runtime/'uv/uv.exe';target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(z.read(matches[0]))
- (runtime/'portable.json').write_text(json.dumps({'version':version,'commit':commit,'core':'0.14.1','cymcp':'0.7.1','cymcpRevision':'34d4bcae126bc83d1a2925b5047dac36e3d09d92','python':raw['python'],'pythonSource':url,'pythonSha256':digest},indent=2)+'\n',encoding='utf-8')
- check='import cytools_core,json,jsonschema,psutil,imgui_bundle;from cytools_core.transports._native import library;assert cytools_core.__version__=="0.14.1";info=json.loads(library().cytools_native_info());assert info["cymcpRevision"]=="34d4bcae126bc83d1a2925b5047dac36e3d09d92";print(json.dumps(info))'
+ (runtime/'portable.json').write_text(json.dumps({'version':version,'commit':commit,'core':'0.14.2','cymcp':'0.7.1','cymcpRevision':'35d2d4fd85982d3d0ba278594e85fa37f325b4f2','python':raw['python'],'pythonSource':url,'pythonSha256':digest},indent=2)+'\n',encoding='utf-8')
+ check='import cytools_core,json,jsonschema,psutil,imgui_bundle;from cytools_core.transports._native import library;assert cytools_core.__version__=="0.14.2";info=json.loads(library().cytools_native_info());assert info["cymcpRevision"]=="35d2d4fd85982d3d0ba278594e85fa37f325b4f2";print(json.dumps(info))'
  run([scripts/'python.exe','-c',check],cwd=stage,env={**os.environ,'PYTHONPATH':'','PYTHONNOUSERSITE':'1','PATH':str(scripts)})
  app_name=f'{NAME}-{version}-app.zip' if NAME in {'CyTools_AIChat','CyTools_MeshStudio'} else 'cytools-app.zip'
  assets=[]

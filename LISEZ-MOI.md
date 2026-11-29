@@ -176,3 +176,5 @@ restent utilisables si le Hub est indisponible.
 Dans la CLI ou via MCP, utilisez `model_hub_sync_status` pour consulter le résultat,
 `model_hub_sync` pour actualiser et `model_hub_check` pour vérifier la disponibilité
 et l’intégrité d’un modèle.
+
+[Moteurs locaux et distants CyEIP](app/Docs/EnginePeer.fr.md).

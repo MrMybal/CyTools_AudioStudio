@@ -24,9 +24,9 @@ APP = Path(__file__).resolve().parents[1]
 ROOT = APP.parent
 LICENCES = ROOT / 'LICENCES'
 SDK_REPOSITORY = 'https://github.com/MrMybal/CyToolsCore'
-SDK_VERSION = '0.14.1'
-SDK_REVISION = '0.14.1 (locally built wheel)'
-SDK_REQUIREMENT = 'cytools-core==0.14.1'
+SDK_VERSION = '0.14.2'
+SDK_REVISION = '0.14.2 (locally built wheel)'
+SDK_REQUIREMENT = 'cytools-core==0.14.2'
 UNREAL_SDK_REPOSITORY = 'https://github.com/MrMybal/CyUEMCPSDK'
 PRODUCT_REPOSITORY = 'https://github.com/MrMybal/CyTools_AudioStudio'
 COPYRIGHT = 'Copyright (c) 2026 Cyberalien'
@@ -104,10 +104,10 @@ def sources_text(version):
           Licence        MIT; full text in LICENCES/CyDoc-MIT.txt
           Repository     https://github.com/MrMybal/CyDoc
 
-        CyMCPSDK 0.7.1 (native CLI / JSONL / HTTP / MCP)
+        CyMCPSDK 0.7.5 (native CLI / JSONL / HTTP / MCP)
           Licence        MIT; full text in LICENCES/CyMCPSDK-MIT.txt
           Repository     https://github.com/MrMybal/CyMCPSDK
-          Revision       34d4bcae126bc83d1a2925b5047dac36e3d09d92
+          Revision       35d2d4fd85982d3d0ba278594e85fa37f325b4f2
           Dependencies   nlohmann-json-MIT.txt, cpp-httplib-MIT.txt, PicoSHA2-MIT.txt
 
         CyModelHub client (shared models)

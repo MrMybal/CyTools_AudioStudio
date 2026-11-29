@@ -3,6 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "dependencies": {
-    "cydoc": "file:vendor/cydoc-0.1.0.tgz"
+    "cydoc": "file:vendor/cydoc-0.2.0.tgz"
   }
 }

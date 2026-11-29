@@ -30,7 +30,7 @@ class InstalledSdkTests(unittest.TestCase):
         requirements = (APP / 'requirements.txt').read_text('utf-8')
         lock = json.loads((APP / 'packages/native-core.json').read_text('utf-8'))
         self.assertEqual(lock['version'], build_licences.SDK_VERSION)
-        self.assertEqual(lock['cymcpRevision'], '34d4bcae126bc83d1a2925b5047dac36e3d09d92')
+        self.assertEqual(lock['cymcpRevision'], '35d2d4fd85982d3d0ba278594e85fa37f325b4f2')
         import hashlib
         self.assertEqual(hashlib.sha256((APP / 'packages' / lock['wheel']).read_bytes()).hexdigest(), lock['sha256'])
         for path in (APP / 'requirements.txt', APP / 'README.md', ROOT / 'README.md'):

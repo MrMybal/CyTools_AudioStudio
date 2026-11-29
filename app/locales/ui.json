@@ -16526,5 +16526,45 @@
   "Synchronization failed": {
     "en": "Synchronization failed",
     "fr": "Échec de la synchronisation"
+  },
+  "Compute engines (CyEIP)": {
+    "en": "Compute engines (CyEIP)",
+    "fr": "Moteurs de calcul (CyEIP)"
+  },
+  "Last engine provider": {
+    "en": "Last engine provider",
+    "fr": "Dernier fournisseur de calcul"
+  },
+  "Engine execution": {
+    "en": "Engine execution",
+    "fr": "Exécution du moteur"
+  },
+  "Local": {
+    "en": "Local",
+    "fr": "Local"
+  },
+  "Remote peer": {
+    "en": "Remote peer",
+    "fr": "Machine distante"
+  },
+  "Peer address (wss://)": {
+    "en": "Peer address (wss://)",
+    "fr": "Adresse de l’hôte (wss://)"
+  },
+  "Host TLS fingerprint": {
+    "en": "Host TLS fingerprint",
+    "fr": "Empreinte TLS de l’hôte"
+  },
+  "Set CYTOOLS_ENGINE_PEER_TOKEN in the application environment.": {
+    "en": "Set CYTOOLS_ENGINE_PEER_TOKEN in the application environment.",
+    "fr": "Définissez CYTOOLS_ENGINE_PEER_TOKEN dans l’environnement de l’application."
+  },
+  "If the host is unavailable, select Local and restart to retry.": {
+    "en": "If the host is unavailable, select Local and restart to retry.",
+    "fr": "Si l’hôte est indisponible, choisissez Local puis redémarrez pour réessayer."
+  },
+  "Save engine settings (restart required)": {
+    "en": "Save engine settings (restart required)",
+    "fr": "Enregistrer les réglages du moteur (redémarrage requis)"
   }
 }

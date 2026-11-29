@@ -14,7 +14,7 @@ from tool import create_runtime
 from cytools_core import CyToolError
 from cytools_core.transports.http import make_server, HTTPClient
 
-REVISION='34d4bcae126bc83d1a2925b5047dac36e3d09d92'
+REVISION='35d2d4fd85982d3d0ba278594e85fa37f325b4f2'
 
 class LocalMCPProfileTests(unittest.TestCase):
  def setUp(self):

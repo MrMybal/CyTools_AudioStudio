@@ -132,17 +132,8 @@ def normalise(tag):
 
 # -- application -----------------------------------------------------------------------------
 def check_tool():
-    configured = update_settings().get('tool_repository', '')
-    if not configured:
-        raise RuntimeError('No GitHub repository is configured for this application. Enter yours in the Updates tab; none is invented.')
-    repo = repository(configured)
-    release = github('repos/' + repo + '/releases/latest')
-    local = read_json(APP / 'release.json').get('version', '0.0.0')
-    state = {'repository': repo, 'available': release['tag_name'], 'installed': local, 'url': release['html_url'], 'assets': release.get('assets', []),
-             'update_available': normalise(release['tag_name']) != normalise(local), 'checkedAt': time.time()}
-    write_json(SETTINGS / 'tool-update.json', state)
-    say(('New application release: ' if state['update_available'] else 'Application is up to date: ') + state['available'])
-    return state
+    from cyinstaller_bridge import application_check
+    return application_check()
 
 
 def safe_extract(archive, destination):
@@ -208,72 +199,17 @@ def stage_archive(archive, digest):
 
 
 def fetch_tool():
-    from cytools_core.downloads import DownloadManager
-    state = check_tool()
-    if not state['update_available']:
-        say('Nothing to download.')
-        return
-    assets = {asset['name']: asset for asset in state['assets']}
-    name = 'cytools-app.zip'
-    if name not in assets or name + '.sha256' not in assets:
-        raise RuntimeError('The release must provide cytools-app.zip and cytools-app.zip.sha256 (see app/Docs/Updates.md).')
-
-    def url_of(asset):
-        url = asset['browser_download_url']
-        if not url.startswith('https://github.com/' + state['repository'] + '/releases/download/'):
-            raise ValueError('Unexpected release URL.')
-        return url
-    with urllib.request.urlopen(url_of(assets[name + '.sha256']), timeout=30) as response:
-        digest = response.read(1024).decode('ascii', 'replace').split()[0]
-    if not re.fullmatch('[a-fA-F0-9]{64}', digest):
-        raise ValueError('Invalid release checksum.')
-    stage = UPDATES / 'tool' / digest.lower()
-    stage.mkdir(parents=True, exist_ok=True)
-    DownloadManager(stage).download(name, url_of(assets[name]), sha256=digest.lower(), size=assets[name].get('size'))
-    stage_archive(stage / name, digest)
+    from cyinstaller_bridge import command
+    return command("update", "--download-only")
 
 
 def apply_pending():
-    """Swap app/ at startup only (called by runtime/bootstrap.py before the interface is imported)."""
-    pending = read_json(SETTINGS / 'tool-pending.json')
-    if not pending:
-        return None
-    ensure_idle()
-    source = (ROOT / pending['app']).resolve()
-    if not source.is_relative_to(UPDATES.resolve()) or not (source / 'CyTool.json').is_file():
-        raise ValueError('Staged application is invalid.')
-    verify_candidate(source)
-    backup = BACKUPS / 'app' / ('app-' + read_json(APP / 'release.json').get('version', 'unknown') + '-' + time.strftime('%Y%m%d-%H%M%S'))
-    backup.parent.mkdir(parents=True, exist_ok=True)
-    APP.rename(backup)
-    try:
-        source.rename(APP)
-    except Exception:
-        backup.rename(APP)
-        raise
-    write_json(SETTINGS / 'tool-previous.json', {'app': str(backup.relative_to(ROOT)).replace('\\', '/'), 'version': read_json(backup / 'release.json').get('version', '')})
-    (SETTINGS / 'tool-pending.json').unlink()
-    try:        # the application is already swapped: a notice that cannot be copied must not block the start
-        sync_licences(source.parent / 'LICENCES', keep=Path(str(backup) + '.LICENCES'))
-    except OSError as exc:
-        say('LICENCES could not be refreshed: ' + str(exc))
-    return pending.get('version', '')
+    return None
 
 
 def rollback_tool():
-    previous = read_json(SETTINGS / 'tool-previous.json')
-    if not previous or not (ROOT / previous['app'] / 'CyTool.json').is_file():
-        raise RuntimeError('No previous application is available.')
-    staged = UPDATES / 'tool' / 'rollback' / 'unpacked' / 'app'
-    if staged.exists():
-        shutil.rmtree(staged.parents[1])
-    staged.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(ROOT / previous['app'], staged)
-    licences = Path(str(ROOT / previous['app']) + '.LICENCES')
-    if licences.is_dir():
-        shutil.copytree(licences, staged.parent / 'LICENCES')
-    write_json(SETTINGS / 'tool-pending.json', {'app': str(staged.relative_to(ROOT)).replace('\\', '/'), 'version': previous.get('version', '')})
-    say('The previous application will be restored at the next start.')
+    from cyinstaller_bridge import command
+    return command("rollback")
 
 
 # -- engine sources ----------------------------------------------------------------------------

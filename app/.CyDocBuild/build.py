@@ -10,13 +10,15 @@ def load(path):return json.loads(path.read_text('utf-8-sig'))
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def package(install):
  expected=load(HERE/'cydoc-source.json')
- archive=HERE/'vendor/cydoc-0.1.0.tgz'
+ archive=HERE/'vendor'/f"cydoc-{expected['version']}.tgz"
  if sha(archive)!=expected['packageSha256']:raise RuntimeError('CyDoc archive digest mismatch')
  if install:
   npm=shutil.which('npm.cmd' if os.name=='nt' else 'npm')
   if not npm:raise RuntimeError('Node.js 22+ and npm are required only for documentation generation')
   subprocess.run([npm,'ci','--no-audit','--no-fund'],cwd=HERE,check=True)
  result=HERE/'node_modules/cydoc'
+ if (result/'package.json').is_file() and load(result/'package.json')['version']!=expected['version']:
+  raise RuntimeError('CyDoc version differs from pin; rerun with --install')
  if not (result/'tools/cli.mjs').is_file():raise RuntimeError('Build tool missing; run this script with --install')
  return result
 def validate_sources():

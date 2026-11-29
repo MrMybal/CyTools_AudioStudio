@@ -147,6 +147,7 @@
     "installation": {
       "headings": [
         "start",
+        "cyinstaller-releases",
         "models",
         "storage",
         "shared-models"
@@ -536,6 +537,7 @@
     },
     "troubleshooting": {
       "headings": [
+        "first-check",
         "installation",
         "jobs",
         "outputs"

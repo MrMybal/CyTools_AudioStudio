@@ -1,0 +1,12 @@
+{
+  "generate_sfx": {
+    "hostOnly": [
+      "post_workflow"
+    ]
+  },
+  "transcribe_audio": {
+    "files": [
+      "input"
+    ]
+  }
+}
