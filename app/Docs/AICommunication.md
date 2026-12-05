@@ -35,7 +35,7 @@ validated platform for this update; Linux/macOS native builds require target val
 # Local MCP access profiles — Core 0.12.0
 
 The native communication library is built from CyMCPSDK commit
-`35d2d4fd85982d3d0ba278594e85fa37f325b4f2` (or an explicitly selected compatible
+`721df76c33e49d7d7b05bb55dc388e2b2207184b` (or an explicitly selected compatible
 committed revision). The default local MCP profile is **Free**. Starting HTTP is
 still explicit: importing Core or opening a local Runtime does not start a server.
 

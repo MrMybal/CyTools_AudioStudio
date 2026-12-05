@@ -14,7 +14,7 @@ from tool import create_runtime
 from cytools_core import CyToolError
 from cytools_core.transports.http import make_server, HTTPClient
 
-REVISION='35d2d4fd85982d3d0ba278594e85fa37f325b4f2'
+REVISION='721df76c33e49d7d7b05bb55dc388e2b2207184b'
 
 class LocalMCPProfileTests(unittest.TestCase):
  def setUp(self):
@@ -34,7 +34,7 @@ class LocalMCPProfileTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as temp:
    base=Path(temp)
    with create_runtime(base/'jobs') as runtime:
-    server=make_server(runtime)
+    server=make_server(runtime, gateway={'mode':'direct'})
     try:
      self.assertEqual(server.access['accessProfile'],'free')
      client=HTTPClient(f'http://127.0.0.1:{server.server_port}/v1')
@@ -66,7 +66,7 @@ class LocalMCPProfileTests(unittest.TestCase):
   with mock.patch.dict(os.environ,{'PATH':''}):
    with tempfile.TemporaryDirectory() as temp:
     with create_runtime(Path(temp)/'jobs') as runtime:
-     server=make_server(runtime)
+     server=make_server(runtime, gateway={'mode':'direct'})
      try:
       client=HTTPClient(f'http://127.0.0.1:{server.server_port}/v1')
       task=client.call('CreateSession')['sessionId']
@@ -82,7 +82,7 @@ class LocalMCPProfileTests(unittest.TestCase):
    config.write_text(json.dumps({'schemaVersion':1,'accessProfile':'protected_access'}),'utf-8')
    with create_runtime(jobs) as runtime:
     credential=runtime.create_client('Protected test')
-    server=make_server(runtime)
+    server=make_server(runtime, gateway={'mode':'direct'})
     try:
      self.assertEqual(server.access['accessProfile'],'protected_access')
      self.assertEqual(json.loads(config.read_text())['accessProfile'],'protected_access')
@@ -95,7 +95,7 @@ class LocalMCPProfileTests(unittest.TestCase):
  def test_real_product_mcp_http_without_token(self):
   with tempfile.TemporaryDirectory() as temp:
    with create_runtime(Path(temp)/'jobs') as runtime:
-    server=make_server(runtime);session_headers={}
+    server=make_server(runtime, gateway={'mode':'direct'});session_headers={}
     def call(method,params):
      payload={'jsonrpc':'2.0','id':1,'method':method,'params':params}
      headers={'Content-Type':'application/json','Accept':'application/json, text/event-stream',**session_headers}

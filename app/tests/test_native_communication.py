@@ -23,7 +23,7 @@ class NativeCommunicationTests(unittest.TestCase):
      result=runtime.wait(actor,job['jobId'])
      self.assertEqual(result['state'],'Completed',result.get('error'))
      status=result['outputs']
-     self.assertEqual(status['native'],{'abi':1,'version':'0.14.2','cymcp':'0.7.1','modelHubClientRevision':'3c69e5fd0b87d1e4640a6147d0120ff8c0d6a32e','cymcpRevision':'35d2d4fd85982d3d0ba278594e85fa37f325b4f2'})
+     self.assertEqual(status['native'],{'abi':1,'version':'0.15.1','cymcp':'0.8.0','modelHubClientRevision':'3c69e5fd0b87d1e4640a6147d0120ff8c0d6a32e','cymcpRevision':'721df76c33e49d7d7b05bb55dc388e2b2207184b'})
      self.assertEqual(status['operations'],runtime.descriptor['operations'])
      self.assertTrue(status['taskFiles']['exportBeforeFinish'])
     self.assertTrue(runtime.get_job(actor,job['jobId'])['artifactsDeleted'])
